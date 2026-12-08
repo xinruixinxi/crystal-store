@@ -1,0 +1,15 @@
+[package]
+name = "crystal-lsm"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Zero-dependency pure-Rust 3-tier immutable LSM shard storage engine (CRYSHS02 + CRYSPOST2 + CRYSN0S3 64KB block compression + optional SCRYP002 seekable encryption + zero-RAM 64-bucket term router + lossless multi-machine merge)."
+keywords = ["lsm", "search", "bm25", "storage", "ai-memory"]
+categories = ["database-implementations", "encoding", "text-processing"]
+
+[dependencies]
+crystal-vault = { path = "../crystal-vault" }
+# Strictly ZERO third-party external crate dependencies!

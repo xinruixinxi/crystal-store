@@ -1,0 +1,36 @@
+[package]
+name = "crystal-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Unified zero-dependency single-binary CLI & benchmark suite for CrystalStore (CrystalDb + Vault + LSM + HDC + Disk-Backed RaBitQ/Vamana ANN)."
+
+[[bin]]
+name = "crystal"
+path = "src/main.rs"
+
+[[example]]
+name = "full_wave1_wave2_demo"
+path = "examples/full_wave1_wave2_demo.rs"
+
+[[example]]
+name = "wave3_hdc_semantic_demo"
+path = "examples/wave3_hdc_semantic_demo.rs"
+
+[[example]]
+name = "v03_ann_rabitq_multimodal_demo"
+path = "examples/v03_ann_rabitq_multimodal_demo.rs"
+
+[[example]]
+name = "v04_unified_crystal_db_demo"
+path = "examples/v04_unified_crystal_db_demo.rs"
+
+[dependencies]
+crystal-vault = { path = "../crystal-vault" }
+crystal-lsm = { path = "../crystal-lsm" }
+crystal-hdc = { path = "../crystal-hdc" }
+crystal-ann = { path = "../crystal-ann" }
+crystal-db = { path = "../crystal-db" }

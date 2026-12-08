@@ -1,0 +1,61 @@
+name: CrystalStore CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test-and-lint:
+    name: Test, Clippy & Bench (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, windows-latest, macos-latest ]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Verify zero third-party crate dependencies
+        shell: bash
+        run: |
+          cargo metadata --locked --format-version 1 > /dev/null
+          if grep -q '^source = ' Cargo.lock; then
+            echo "Unexpected third-party dependency found in Cargo.lock!"
+            grep '^source = ' Cargo.lock
+            exit 1
+          fi
+          echo "Verified: strictly zero third-party crate dependencies (direct or transitive)."
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run strict Clippy (-D warnings)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Run full workspace unit & integration tests (RFC vectors + LSM + Hybrid)
+        run: cargo test --workspace --verbose
+
+      - name: Run end-to-end CrystalStore examples (Vault, LSM, HDC, ANN & Unified CrystalDb)
+        run: |
+          cargo run -p crystal-vault --example crud_and_taxonomy
+          cargo run --example full_wave1_wave2_demo
+          cargo run --example wave3_hdc_semantic_demo
+          cargo run --release --example v03_ann_rabitq_multimodal_demo
+          cargo run --release --example v04_unified_crystal_db_demo
+
+      - name: Build Release binary & run reproducible encrypted benchmarks (LSM + HDC + DiskANN)
+        run: |
+          cargo run --release --bin crystal -- bench --docs 5000 --encrypted
+          cargo run --release --bin crystal -- ann bench --vecs 1000 --dims 512 --queries 10 --encrypted

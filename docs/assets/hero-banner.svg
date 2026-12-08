@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 348" width="1200" height="348" role="img" aria-label="CrystalStore by SparkAI — Möbius Brand Banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="50%" stop-color="#101828"/>
+      <stop offset="100%" stop-color="#0c1324"/>
+    </linearGradient>
+    <radialGradient id="glow-flame" cx="14%" cy="35%" r="32%">
+      <stop offset="0%" stop-color="#FF7A18" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FF7A18" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-blue" cx="30%" cy="42%" r="36%">
+      <stop offset="0%" stop-color="#1A9BFF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#1A9BFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-right" cx="88%" cy="22%" r="34%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#334155" stroke-width="0.6" stroke-opacity="0.24"/>
+    </pattern>
+    
+    <!-- 火焰星火外层亮面渐变（精确对齐原图暖金 -> 橘橙 -> 炽红） -->
+    <linearGradient id="flame-outer" x1="42%" y1="12%" x2="22%" y2="88%">
+      <stop offset="0%" stop-color="#FFB81A"/>
+      <stop offset="26%" stop-color="#FF8306"/>
+      <stop offset="64%" stop-color="#F24B05"/>
+      <stop offset="100%" stop-color="#CC2600"/>
+    </linearGradient>
+
+    <!-- 火焰尖端右侧立体翻折面 -->
+    <linearGradient id="flame-tip-fold" x1="50%" y1="0%" x2="35%" y2="100%">
+      <stop offset="0%" stop-color="#FF6A00"/>
+      <stop offset="55%" stop-color="#E53900"/>
+      <stop offset="100%" stop-color="#B82200"/>
+    </linearGradient>
+
+    <!-- 火焰星火内侧穿插暗面（橙红 -> 深赤褐） -->
+    <linearGradient id="flame-inner" x1="25%" y1="15%" x2="78%" y2="85%">
+      <stop offset="0%" stop-color="#F24F05"/>
+      <stop offset="48%" stop-color="#D93200"/>
+      <stop offset="85%" stop-color="#A61D00"/>
+      <stop offset="100%" stop-color="#7A1200"/>
+    </linearGradient>
+
+    <!-- 左环下缘丝带侧壁暖金亮边 -->
+    <linearGradient id="flame-rim" x1="0%" y1="20%" x2="100%" y2="80%">
+      <stop offset="0%" stop-color="#FF9F5A" stop-opacity="0.7"/>
+      <stop offset="45%" stop-color="#FFC78E" stop-opacity="0.95"/>
+      <stop offset="85%" stop-color="#F28A4B" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#D9501E" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- 右环顶部内侧深钴蓝折入面（无缝渐入外环） -->
+    <linearGradient id="blue-cavity" x1="20%" y1="12%" x2="88%" y2="88%">
+      <stop offset="0%" stop-color="#003094"/>
+      <stop offset="52%" stop-color="#0049C6"/>
+      <stop offset="100%" stop-color="#0064E8"/>
+    </linearGradient>
+
+    <!-- 右环主外环亮蓝渐变 -->
+    <linearGradient id="blue-right-outer" x1="18%" y1="82%" x2="85%" y2="18%">
+      <stop offset="0%" stop-color="#004AD1"/>
+      <stop offset="45%" stop-color="#006CF0"/>
+      <stop offset="85%" stop-color="#138AFF"/>
+      <stop offset="100%" stop-color="#28AAFF"/>
+    </linearGradient>
+
+    <!-- 右环左下向前翻折立体面 -->
+    <linearGradient id="blue-bottom-fold" x1="8%" y1="25%" x2="92%" y2="75%">
+      <stop offset="0%" stop-color="#0044BD"/>
+      <stop offset="52%" stop-color="#0668EB"/>
+      <stop offset="100%" stop-color="#1B8FFF"/>
+    </linearGradient>
+
+    <!-- 最前景一气呵成 S 型亮天蓝丝带（左底钴蓝 -> 中心电光蓝 -> 顶盖天青蓝） -->
+    <linearGradient id="blue-front-s" x1="16%" y1="92%" x2="78%" y2="10%">
+      <stop offset="0%" stop-color="#0052D9"/>
+      <stop offset="30%" stop-color="#026EEB"/>
+      <stop offset="60%" stop-color="#1A9BFF"/>
+      <stop offset="86%" stop-color="#3AC0FF"/>
+      <stop offset="100%" stop-color="#4FD0FF"/>
+    </linearGradient>
+
+    <!-- 星火星点径向渐变 -->
+    <radialGradient id="spark-orb" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FFCA28"/>
+      <stop offset="58%" stop-color="#FF8808"/>
+      <stop offset="100%" stop-color="#E64A00"/>
+    </radialGradient>
+
+    <!-- 极柔和丝带交叉景深投影 -->
+    <filter id="soft-depth" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="3.2" flood-color="#001B54" flood-opacity="0.18"/>
+    </filter>
+  
+  </defs>
+
+  <rect width="1200" height="348" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="348" rx="18" fill="url(#grid)"/>
+  <rect width="1200" height="348" rx="18" fill="url(#glow-flame)"/>
+  <rect width="1200" height="348" rx="18" fill="url(#glow-blue)"/>
+  <rect width="1200" height="348" rx="18" fill="url(#glow-right)"/>
+  <rect x="1" y="1" width="1198" height="346" rx="17" fill="none" stroke="#334155" stroke-opacity="0.72" stroke-width="1.5"/>
+
+  <!-- Official SparkAI Möbius Ring Logo Container -->
+  <rect x="64" y="42" width="156" height="156" rx="34" fill="#131a29" fill-opacity="0.92" stroke="#2d3b54" stroke-width="1.6"/>
+  <g transform="translate(72, 46) scale(0.275)">
+    
+
+  <!-- 1. 左侧火焰内侧立体暗面（绕过左环上方穿入蓝色中轴下方，构成左环下半内壁） -->
+  <path d="M 186 206
+           C 214 220, 236 244, 256 276
+           L 208 320
+           C 198 286, 174 256, 144 256
+           C 114 256, 94 278, 94 306
+           C 94 336, 118 356, 148 356
+           C 164 356, 178 350, 190 340
+           C 172 364, 146 376, 116 376
+           C 72 376, 38 340, 38 296
+           C 38 242, 82 204, 144 202
+           C 160 201, 174 202, 186 206 Z"
+        fill="url(#flame-inner)"/>
+
+  <!-- 2. 左侧火焰主外层丝带（更修长锐利的 S 形火焰尖角） -->
+  <path d="M 116 374
+           C 68 370, 37 334, 37 290
+           C 37 236, 70 202, 122 184
+           C 158 172, 184 156, 202 132
+           C 205 166, 194 202, 166 228
+           C 148 244, 128 254, 114 264
+           C 98 276, 92 292, 94 312
+           C 98 338, 118 354, 146 356
+           C 162 357, 176 352, 188 342
+           C 170 364, 144 376, 116 374 Z"
+        fill="url(#flame-outer)"/>
+
+  <!-- 2b. 火焰尖端右侧立体翻折窄面（还原原图焰尖的锐利立体折光） -->
+  <path d="M 202 132
+           C 205 166, 194 202, 166 228
+           C 150 242, 130 252, 116 262
+           C 134 244, 156 224, 172 204
+           C 188 184, 198 160, 202 132 Z"
+        fill="url(#flame-tip-fold)"
+        fill-opacity="0.72"/>
+
+  <!-- 3. 右侧莫比乌斯环主外体（完整饱满的圆润外弧） -->
+  <path d="M 356 170
+           C 424 170, 476 226, 476 296
+           C 476 364, 422 418, 352 418
+           C 304 418, 264 392, 236 350
+           L 266 304
+           C 292 340, 322 362, 358 362
+           C 394 362, 418 332, 418 294
+           C 418 256, 390 232, 354 232
+           C 324 232, 298 250, 278 278
+           L 250 238
+           C 278 194, 314 170, 356 170 Z"
+        fill="url(#blue-right-outer)"/>
+
+  <!-- 4. 右环内侧深钴蓝景深面（沿右环外弧平滑融出，零硬切缝） -->
+  <path d="M 278 278
+           C 298 250, 324 232, 354 232
+           C 392 232, 420 262, 418 302
+           C 416 336, 396 358, 368 362
+           C 404 358, 434 328, 438 286
+           C 442 242, 410 202, 358 200
+           C 322 199, 292 224, 266 264 Z"
+        fill="url(#blue-cavity)"/>
+
+  <!-- 5. 右环底部莫比乌斯翻折亮面（柔和渐变过渡，无突兀浮线） -->
+  <path d="M 244 358
+           C 272 396, 310 416, 354 416
+           C 402 416, 442 388, 462 344
+           C 438 378, 398 398, 352 398
+           C 314 398, 280 380, 254 344 Z"
+        fill="url(#blue-bottom-fold)"/>
+
+  <!-- 5b. 右下翻折丝带柔和天蓝高光棱（两端渐细融入环体） -->
+  <path d="M 258 368
+           C 288 394, 328 402, 366 392
+           C 402 382, 424 348, 420 298
+           C 420 344, 398 376, 362 386
+           C 326 396, 288 388, 258 368 Z"
+        fill="#58CEFF"
+        fill-opacity="0.72"/>
+
+  <!-- 6. 最前景一气呵成的 S 型亮天蓝丝带（左环底缘兜起 -> 斜穿中心 -> 无缝构成右环亮蓝顶盖） -->
+  <path d="M 38 300
+           C 46 364, 96 416, 154 416
+           C 202 416, 238 386, 268 334
+           C 296 284, 322 240, 358 218
+           C 396 196, 440 212, 468 264
+           C 454 206, 408 170, 354 170
+           C 304 170, 266 204, 236 258
+           C 208 308, 184 354, 148 370
+           C 104 388, 56 358, 38 300 Z"
+        fill="url(#blue-front-s)"
+        filter="url(#soft-depth)"/>
+
+  <!-- 6b. 左环火焰与蓝带交界处的暖金侧壁亮边（精准贴合前景蓝带上缘） -->
+  <path d="M 39 304
+           C 54 358, 102 384, 148 370
+           C 170 362, 186 346, 200 326
+           C 184 342, 168 356, 146 364
+           C 102 378, 56 352, 39 304 Z"
+        fill="url(#flame-rim)"/>
+
+  <!-- 7. 火焰尖端跃出的飞溅星火星点 -->
+  <circle cx="215" cy="108" r="13" fill="url(#spark-orb)"/>
+
+  </g>
+
+  <!-- Brand Wordmark & Badges -->
+  <text x="252" y="106" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.4">
+    <tspan fill="#F4622B">Crystal</tspan><tspan fill="#2688FF">Store</tspan>
+  </text>
+
+  <rect x="614" y="68" width="96" height="32" rx="16" fill="#0f2942" stroke="#2688FF" stroke-opacity="0.75"/>
+  <text x="662" y="89" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#60a5fa">v0.4.0</text>
+
+  <rect x="722" y="68" width="194" height="32" rx="16" fill="#2b170e" stroke="#F4622B" stroke-opacity="0.72"/>
+  <text x="819" y="89" text-anchor="middle" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, Consolas, &#x27;Courier New&#x27;, monospace" font-size="13" font-weight="700" fill="#fb923c">Xinrui InfoTech</text>
+
+  <text x="254" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#e2e8f0">Zero-Dependency · 0 MB VRAM · Unified Encrypted AI Knowledge DB</text>
+  <text x="254" y="182" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="13.8" fill="#94a3b8">CrystalDb 4-Way RRF · Bedrock SPI · Disk-Backed Encrypted RaBitQ &amp; ColPali ANN</text>
+
+  <!-- 4 Bottom Metric Cards -->
+  <g transform="translate(64, 228)">
+    <rect x="0" y="0" width="250" height="84" rx="12" fill="#0f172a" fill-opacity="0.88" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="20" y="36" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="24" font-weight="800" fill="#fb923c">0 Crates</text>
+    <text x="20" y="62" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#94a3b8">Pure Rust std · 1.31 MB Single CLI</text>
+
+    <rect x="274" y="0" width="250" height="84" rx="12" fill="#0f172a" fill-opacity="0.88" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="294" y="36" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="24" font-weight="800" fill="#22d3ee">0-FP16-RAM</text>
+    <text x="294" y="62" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#94a3b8">Disk Encrypted Rerank · 1.93 ms</text>
+
+    <rect x="548" y="0" width="250" height="84" rx="12" fill="#0f172a" fill-opacity="0.88" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="568" y="36" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="24" font-weight="800" fill="#38bdf8">30.1× Less</text>
+    <text x="568" y="62" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#94a3b8">RaBitQ 1b/4b · 100% Recall@10</text>
+
+    <rect x="822" y="0" width="250" height="84" rx="12" fill="#0f172a" fill-opacity="0.88" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="842" y="36" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="24" font-weight="800" fill="#34d399">4-Way RRF</text>
+    <text x="842" y="62" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#94a3b8">Vault + LSM + HDC + ANN Unified</text>
+  </g>
+</svg>

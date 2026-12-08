@@ -1,0 +1,16 @@
+[package]
+name = "crystal-hdc"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Zero-dependency, 0 MB VRAM 4096-bit Binary Hyperdimensional Computing (HDC) semantic projection, POPCNT Hamming ANN, and CRYSHDC1 seekable/encrypted vector store."
+keywords = ["hdc", "hyperdimensional", "binary-vectors", "hamming", "ai-memory"]
+categories = ["algorithms", "database-implementations", "encoding", "text-processing"]
+
+[dependencies]
+crystal-vault = { path = "../crystal-vault" }
+crystal-lsm = { path = "../crystal-lsm" }
+# Strictly ZERO third-party external crate dependencies!

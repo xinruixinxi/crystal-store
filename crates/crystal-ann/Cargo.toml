@@ -1,0 +1,15 @@
+[package]
+name = "crystal-ann"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Zero-dependency pure-Rust deep semantic & multimodal ANN engine: FWHT orthogonal rotation, 1-bit/4-bit RaBitQ quantization (32x/8x compression), Filtered Vamana DiskANN graph, ColPali multi-vector MaxSim, CRYSVEC2 encrypted container, and Open-Core SPI traits."
+keywords = ["ann", "rabitq", "diskann", "multimodal", "vector-search"]
+categories = ["algorithms", "database-implementations", "encoding", "science"]
+
+[dependencies]
+crystal-vault = { path = "../crystal-vault" }
+# Strictly ZERO third-party external crate dependencies (and fully decoupled from crystal-lsm)!

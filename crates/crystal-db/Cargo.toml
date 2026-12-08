@@ -1,0 +1,18 @@
+[package]
+name = "crystal-db"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Unified zero-dependency CrystalStore database engine fusing Private Encrypted Vault (SCRYP002), 3-Tier LSM Shards, Zero-VRAM 4096-bit HDC, and Disk-Backed Encrypted RaBitQ/Vamana ANN via 4-way RRF and Open-Core SPI."
+keywords = ["database", "vector-search", "encrypted-storage", "hybrid-search", "zero-deps"]
+categories = ["database-implementations", "algorithms", "cryptography"]
+
+[dependencies]
+crystal-vault = { path = "../crystal-vault" }
+crystal-lsm = { path = "../crystal-lsm" }
+crystal-hdc = { path = "../crystal-hdc" }
+crystal-ann = { path = "../crystal-ann" }
+# Strictly ZERO third-party external crate dependencies!

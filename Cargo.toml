@@ -1,0 +1,24 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/crystal-vault",
+    "crates/crystal-lsm",
+    "crates/crystal-hdc",
+    "crates/crystal-ann",
+    "crates/crystal-db",
+    "crates/crystal-cli",
+]
+
+[workspace.package]
+version = "0.4.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/xinruixinxi/crystal-store"
+authors = ["Xinrui InfoTech Co., Ltd. (东营昕睿信息科技有限公司)"]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

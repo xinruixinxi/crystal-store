@@ -1,0 +1,14 @@
+[package]
+name = "crystal-vault"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Zero-dependency pure-Rust seekable AEAD binary encrypted storage engine (SCRYP002: XChaCha20-Poly1305 + HKDF-SHA256) with full CRUD, hierarchical taxonomy, and 1-second crypto-shredding."
+keywords = ["encryption", "storage", "aead", "xchacha20", "embedded-db"]
+categories = ["cryptography", "database-implementations", "encoding"]
+
+[dependencies]
+# Strictly ZERO external crate dependencies (100% pure Rust std + OS CSPRNG)
