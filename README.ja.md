@@ -11,10 +11,11 @@
 <br/>
 
 [![CI](https://github.com/xinruixinxi/crystal-store/actions/workflows/ci.yml/badge.svg)](https://github.com/xinruixinxi/crystal-store/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/crystal-store?color=3776ab&label=PyPI)](https://pypi.org/project/crystal-store/)
 [![Release](https://img.shields.io/github/v/release/xinruixinxi/crystal-store?color=2688FF&label=Release)](https://github.com/xinruixinxi/crystal-store/releases/latest)
 [![Zero Dependencies](https://img.shields.io/badge/External%20Crates-0-10b981?style=flat)](Cargo.lock)
 [![VRAM](https://img.shields.io/badge/VRAM-0%20MB-f4622b?style=flat)](#実測ベンチマークとカーブ)
-[![Binary Size](https://img.shields.io/badge/Single%20Binary-1.31%20MB-6366f1?style=flat)](#30秒クイックスタート)
+[![Binary Size](https://img.shields.io/badge/Wheel%20%2F%20CLI-473%20KiB%20%2F%201.31%20MB-6366f1?style=flat)](#30秒クイックスタート)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20Apache--2.0-blue?style=flat)](LICENSE-MIT)
 
 </div>
@@ -23,7 +24,7 @@
 
 ## CrystalStore とは？
 
-**CrystalStore (`v0.4.0`)**（**Xinrui InfoTech Co., Ltd. / 东营昕睿信息科技有限公司** によるオープンソース）は、**外部クレート依存ゼロ・わずか `1.31 MB` の純 Rust 単一バイナリ** に統合された次世代暗号化 AI ナレッジ DB です：
+**CrystalStore (`v0.5.0`)**（**Xinrui InfoTech Co., Ltd. / 东营昕睿信息科技有限公司** によるオープンソース）は、**外部クレート依存ゼロ・わずか `473 KiB` Python Wheel / `1.31 MB` 純 Rust 単一バイナリ** に統合された次世代暗号化 AI ナレッジ DB です：
 
 - 🏗️ **`crystal-db`（統合 DB ファサード — 推奨エントリ）**：単一ディレクトリで **プライベート暗号化 Vault + 3 層 LSM + 0-VRAM HDC + Zero-FP16-RAM ディスク暗号化再ランキング ANN** を統合管理。**4 系統 RRF 融合**、全チャネル横断 Tombstone 上書き、実データ `.jsonl`/`.fvecs` 読込、一括 `verify_all()` を提供。
 - 🔐 **`crystal-vault`（共通暗号基盤・SPI・暗号化 CRUD）**：RFC 検証済み **XChaCha20-Poly1305 + HKDF-SHA256 + `SCRYP002` + 共通 CRC32C** に加え、全クレートが直接利用する **`BlockStorage`（バッチ `read_ranges` 対応）・`AeadCipher`・`KeyProvider`・`EnvelopeReader`・`MemoryBlockStorage`** を基盤化（~3 ms 暗号学的消去対応）。
@@ -34,6 +35,11 @@
 ---
 
 ## 30秒クイックスタート
+
+```bash
+# Python ゼロ依存インストール（~473 KiB Wheel・Python 3.8–3.14 & ゼロコピー NumPy 対応）
+pip install crystal-store
+```
 
 ```bash
 git clone https://github.com/xinruixinxi/crystal-store.git
@@ -47,11 +53,11 @@ cargo run --release --bin crystal -- db verify --dir ./my_db --key-file ./master
 # 2) 10K × 1024d RaBitQ + Zero-FP16-RAM ディスク再ランキング + ColPali MaxSim 実測
 cargo run --release --bin crystal -- ann bench --vecs 10000 --dims 1024 --queries 50 --encrypted
 
-# 3) v0.4.0 ゼロ FS SPI & 統合 4 系統 RRF デモ
+# 3) ゼロ FS SPI & 統合 4 系統 RRF デモ
 cargo run --release --example v04_unified_crystal_db_demo
 ```
 
-> Windows 環境では [Releases](https://github.com/xinruixinxi/crystal-store/releases/latest) から **`1.31 MB`** 単一バイナリ `crystal-v0.4.0-x86_64-pc-windows-msvc.exe` を直接ダウンロードして実行できます。詳細は [SPEC.md](SPEC.md) および [docs/COMPARISON.en.md](docs/COMPARISON.en.md) をご覧ください。
+> Windows 環境では [Releases](https://github.com/xinruixinxi/crystal-store/releases/latest) から **`1.31 MB`** 単一バイナリ `crystal-v0.5.0-x86_64-pc-windows-msvc.exe` を直接ダウンロードして実行できます。詳細は [SPEC.md](SPEC.md) および [docs/COMPARISON.en.md](docs/COMPARISON.en.md) をご覧ください。
 
 ---
 
@@ -79,16 +85,16 @@ cargo run --release --example v04_unified_crystal_db_demo
 
 ## 主流エンジンとの比較・制約とロードマップ
 
-| 項目 | **CrystalStore (`v0.4.0`)** | Qdrant / Milvus | Elasticsearch | LanceDB | SQLite (`FTS5`+`vec`) |
+| 項目 | **CrystalStore (`v0.5.0`)** | Qdrant / Milvus | Elasticsearch | LanceDB | SQLite (`FTS5`+`vec`) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **VRAM / 6,200 万件 RAM** | **0 MB / `< 200 MB`** | 高 / ~128–256 GB | 0 MB / ~64–128 GB | 任意 / ~15–20 GB | 0 MB / 単一ロック |
 | **1024d ベクトル RAM（100 万）** | **1b `130 MB` (`30.1×`) / 4b `500 MB` (`7.8×`) · FP16 0 B** | ~6–8 GB | ~4–5 GB | ~1–2 GB | ~4 GB |
 | **深層＆ColPali ANN** | **4b `100.0%`（ディスク `1.93 ms`）· 2% フィルタ `100%` · ColPali `21.3×`** | ⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐ | ⭐⭐ |
 | **ランダム暗号化 + 1 秒消去** | **ネイティブ `SCRYP002` (`261 MB/s`) + `2.8 ms` 消去** | 外部 | 商用版 | 外部 | SQLCipher |
-| **外部クレート / バイナリ** | **0 クレート · `1.31 MB`** | 数百依存 | JVM >500 MB | 数百依存 | C + 拡張 |
+| **外部クレート / バイナリ** | **0 クレート · `473 KiB` Wheel / `1.31 MB` CLI** | 数百依存 | JVM >500 MB | 数百依存 | C + 拡張 |
 
 - **明示的な制約**：ローカル／エッジ組み込みエンジンとして設計されており、Multi-Raft 分散合意や高 QPS 単一行 OLTP は内蔵しません。ニューラルモデル重みは非同梱（`.jsonl`/`.fvecs` 経由で外部埋め込みを投入）。暗号プリミティブの第三者独立監査は未実施です（[SECURITY.md](SECURITY.md)）。
-- **ロードマップ**：**`v0.4.0`（初期公開リリース：統合 `crystal-db` + 共通基盤 SPI + 3 層 LSM + 0-VRAM HDC + Zero-FP16-RAM ディスク暗号化再ランキング ANN + `1.31 MB` モジュール CLI）✅** → `v0.5.0`（Python PyO3 / TypeScript WASM / ローカル MCP）→ `v0.6.0`（並列 Vamana グラフ構築）。
+- **ロードマップ**：`v0.4.0`（初期公開リリース：統合 `crystal-db` + 共通基盤 SPI + 3 層 LSM + 0-VRAM HDC + Zero-FP16-RAM ディスク暗号化再ランキング ANN）✅ → **`v0.5.0`（ゼロ依存 Python SDK：`pip install crystal-store` · `~473 KiB` Wheel）✅** → `v0.6.0`（並列 Vamana グラフ構築・TypeScript WASM・ローカル MCP）。
 
 ---
 

@@ -11,10 +11,11 @@
 <br/>
 
 [![CI](https://github.com/xinruixinxi/crystal-store/actions/workflows/ci.yml/badge.svg)](https://github.com/xinruixinxi/crystal-store/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/crystal-store?color=3776ab&label=PyPI)](https://pypi.org/project/crystal-store/)
 [![Release](https://img.shields.io/github/v/release/xinruixinxi/crystal-store?color=2688FF&label=Release)](https://github.com/xinruixinxi/crystal-store/releases/latest)
 [![Zero Dependencies](https://img.shields.io/badge/External%20Crates-0-10b981?style=flat)](Cargo.lock)
 [![VRAM](https://img.shields.io/badge/VRAM-0%20MB-f4622b?style=flat)](#measured-performance--curves)
-[![Binary Size](https://img.shields.io/badge/Single%20Binary-1.31%20MB-6366f1?style=flat)](#30-second-quick-start)
+[![Binary Size](https://img.shields.io/badge/Wheel%20%2F%20CLI-473%20KiB%20%2F%201.31%20MB-6366f1?style=flat)](#30-second-quick-start)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20Apache--2.0-blue?style=flat)](LICENSE-MIT)
 
 <p>
@@ -37,7 +38,7 @@
 
 Local AI memory and enterprise knowledge search usually force an uncomfortable choice: HNSW vector clusters demand **128–256 GB of RAM/VRAM** at tens of millions of documents, while plaintext files/SQLite expose data on disk, lack tamper protection, cannot perform **1-second cryptographic erasure**, and break on multi-machine parallel indexing.
 
-**CrystalStore (`v0.4.0`)**, open-sourced by **Xinrui InfoTech Co., Ltd. (东营昕睿信息科技有限公司)**, is a cohesive, **0-external-crate**, **`1.31 MB`** pure-Rust unified AI knowledge database built over a single dogfooded SPI bedrock:
+**CrystalStore (`v0.5.0`)**, open-sourced by **Xinrui InfoTech Co., Ltd. (东营昕睿信息科技有限公司)**, is a cohesive, **0-external-crate**, **`473 KiB` Python wheel / `1.31 MB` single-binary** pure-Rust unified AI knowledge database built over a single dogfooded SPI bedrock:
 
 - 🏗️ **`crystal-db` (Unified Database Facade — Recommended Entry)**: One directory and one `CrystalDb` API uniting **Private Encrypted Vault + 3-Tier LSM + 0-VRAM HDC + Zero-FP16-RAM Disk-Backed Encrypted ANN** with deterministic **4-Way RRF fusion**, cross-channel Tombstone Overrides, real **`.jsonl` / `.fvecs` vector ingestion**, and one-call **`verify_all()`** cryptographic auditing.
 - 🔐 **`crystal-vault` (Bedrock Crypto, Shared SPI & Encrypted CRUD)**: Pure-Rust RFC-verified **XChaCha20-Poly1305 + HKDF-SHA256 + `SCRYP002` + shared CRC32C**, plus the foundational **`BlockStorage` (with single-handle batched `read_ranges`), `AeadCipher`, `KeyProvider`, `EnvelopeReader`, and `MemoryBlockStorage`** actively used by every crate in the workspace — alongside full encrypted CRUD, `a/b/c` taxonomy, and **~3 ms Crypto-Shredding**.
@@ -52,19 +53,45 @@ Local AI memory and enterprise knowledge search usually force an uncomfortable c
 
 ## 30-Second Quick Start
 
-### Option 1: Prebuilt Single Binary (No Rust Required — Windows `1.31 MB`)
+### Option 1: Zero-Dependency Python SDK (`pip install crystal-store` · `~473 KiB` Wheel)
 
-Download `crystal-v0.4.0-x86_64-pc-windows-msvc.exe` from [Releases](https://github.com/xinruixinxi/crystal-store/releases/latest) and reproduce the full-stack & Zero-FP16-RAM disk-rerank benchmarks locally (zero downloads required):
+Supports **Python 3.8–3.14** (Windows x64, Linux `manylinux`, macOS Apple Silicon & Intel) with **0 Python runtime dependencies** and automatic zero-copy `numpy.ndarray(dtype=np.float32)` support:
+
+```bash
+pip install crystal-store
+```
+
+```python
+from crystal_store import CrystalDb, CrystalAnn, MultiVecIndex, CrystalVault
+
+with CrystalDb.open("./my_db", namespace="prod", key_file="./master.key") as db:
+    db.ingest_docs([
+        {"category": "infra/rpc", "title": "Legacy Timeout Policy", "body": "Default timeout is 30s."},
+        {"category": "ai/ann", "title": "Encrypted Disk RaBitQ", "body": "Zero-FP16-RAM + SCRYP002 rerank."},
+    ])
+    db.rebuild_hdc()                                      # 0-VRAM 4096-bit HDC (512 B/doc)
+    db.attach_embeddings([(1, emb1), (2, emb2)], bits=4)  # Zero-FP16-RAM + encrypted disk rerank
+    db.upsert_private(
+        category="infra/rpc", title="2026 Timeout Policy",
+        body="Upgraded to 5s adaptive circuit breaker.", override_key="doc:1",
+    )
+    rep = db.query(text="RaBitQ encrypted rerank", embedding=q_vec, top_k=5)
+    print(rep.hits, db.verify_all())
+```
+
+### Option 2: Prebuilt Single Binary (No Rust Required — Windows `1.31 MB`)
+
+Download `crystal-v0.5.0-x86_64-pc-windows-msvc.exe` from [Releases](https://github.com/xinruixinxi/crystal-store/releases/latest) and reproduce the full-stack & Zero-FP16-RAM disk-rerank benchmarks locally (zero downloads required):
 
 ```bash
 # 1) Vault Crypto + LSM + 4096-bit HDC benchmark
-./crystal-v0.4.0-x86_64-pc-windows-msvc.exe bench --docs 20000 --encrypted
+./crystal-v0.5.0-x86_64-pc-windows-msvc.exe bench --docs 20000 --encrypted
 
 # 2) 10K x 1024d RaBitQ 1b/4b + Zero-FP16-RAM Disk Rerank + 2% Filter + ColPali MaxSim
-./crystal-v0.4.0-x86_64-pc-windows-msvc.exe ann bench --vecs 10000 --dims 1024 --queries 50 --encrypted
+./crystal-v0.5.0-x86_64-pc-windows-msvc.exe ann bench --vecs 10000 --dims 1024 --queries 50 --encrypted
 ```
 
-### Option 2: Unified `crystal db` Workflow (Linux / macOS / Windows — 0 External Crates)
+### Option 3: Unified `crystal db` Rust CLI Workflow (Linux / macOS / Windows — 0 External Crates)
 
 ```bash
 git clone https://github.com/xinruixinxi/crystal-store.git
@@ -145,7 +172,7 @@ crystal hdc hybrid     --dir ./lsm_dir --q "encrypting cryptography" --top 5
 
 ## Comparison with Mainstream Engines
 
-| Dimension | **CrystalStore (`v0.4.0`)** | Qdrant / Milvus | Elasticsearch | LanceDB | SQLite (`FTS5`+`vec`) | FAISS |
+| Dimension | **CrystalStore (`v0.5.0`)** | Qdrant / Milvus | Elasticsearch | LanceDB | SQLite (`FTS5`+`vec`) | FAISS |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **VRAM Required** | **0 MB** | High (GPU/HNSW) | 0 MB | Optional GPU | 0 MB | Often GPU |
 | **RAM @ 62M Docs** | **< 200 MB** (`788 B` router) | ~128–256 GB | ~64–128 GB | ~15–20 GB | Single-file lock | 30–250 GB |
@@ -193,8 +220,8 @@ flowchart TB
 ### Roadmap
 
 - [x] **`v0.4.0`** *(Initial Public Release)*: Unified `crystal-db` (4-Way RRF + cross-channel tombstones + `.fvecs`/`.jsonl`) · Shared Bedrock SPI (`crystal-vault` `SCRYP002` + batched `read_ranges` + `VectorScorer`) · 3-Tier LSM (788B Zero-RAM Router) · 0-VRAM 4096-Bit HDC · Zero-FP16-RAM Disk-Backed Encrypted RaBitQ/Vamana/ColPali ANN · Modular `1.31 MB` Single-Binary CLI
-- [ ] **`v0.5.0`**: Ecosystem Bindings — Python PyO3 (`pip install crystal-store`), TypeScript/WASM bindings, and local MCP server adapter
-- [ ] **`v0.6.0`**: Parallel multi-core Vamana graph construction & optional hardware-accelerated SPI plugins (AVX-512 / NEON / `io_uring`)
+- [x] **`v0.5.0`**: Zero-Dependency Pure-Rust Python SDK (`pip install crystal-store` · 0 external Rust crates · 0 Python runtime deps · `~473 KiB` universal wheels for Windows/Linux/macOS · `CrystalDb` / `CrystalAnn` / `MultiVecIndex` / `CrystalVault` + zero-copy NumPy · PyPI Trusted Publishing)
+- [ ] **`v0.6.0`**: Parallel multi-core Vamana graph construction, TypeScript/WASM bindings, local MCP server adapter, and optional hardware-accelerated SPI plugins (AVX-512 / NEON / `io_uring`)
 
 ---
 

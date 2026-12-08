@@ -1,0 +1,53 @@
+[project]
+name = "crystal-store"
+version = "0.5.0"
+description = "Zero-dependency, 0 MB VRAM, pure-Rust unified encrypted AI knowledge database (CrystalDb 4-Way RRF + SCRYP002 Vault + 3-Tier LSM + 4096-Bit HDC + Disk-Backed RaBitQ/Vamana/ColPali ANN)"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT OR Apache-2.0" }
+authors = [
+    { name = "Xinrui InfoTech Co., Ltd. (东营昕睿信息科技有限公司)", email = "xinrui@88.com" },
+]
+keywords = [
+    "vector-database",
+    "ann",
+    "rabitq",
+    "diskann",
+    "colpali",
+    "multimodal-search",
+    "encrypted-storage",
+    "xchacha20-poly1305",
+    "lsm-tree",
+    "hyperdimensional-computing",
+    "rag",
+    "ai-memory",
+    "zero-vram",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Rust",
+    "Topic :: Database :: Database Engines/Servers",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Security :: Cryptography",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/xinruixinxi/crystal-store"
+Repository = "https://github.com/xinruixinxi/crystal-store"
+Documentation = "https://github.com/xinruixinxi/crystal-store/blob/main/docs/QUICKSTART.md"
+Issues = "https://github.com/xinruixinxi/crystal-store/issues"

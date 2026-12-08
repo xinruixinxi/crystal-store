@@ -11,10 +11,11 @@
 <br/>
 
 [![CI](https://github.com/xinruixinxi/crystal-store/actions/workflows/ci.yml/badge.svg)](https://github.com/xinruixinxi/crystal-store/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/crystal-store?color=3776ab&label=PyPI)](https://pypi.org/project/crystal-store/)
 [![Release](https://img.shields.io/github/v/release/xinruixinxi/crystal-store?color=2688FF&label=Release)](https://github.com/xinruixinxi/crystal-store/releases/latest)
 [![Zero Dependencies](https://img.shields.io/badge/External%20Crates-0-10b981?style=flat)](Cargo.lock)
 [![VRAM](https://img.shields.io/badge/VRAM-0%20MB-f4622b?style=flat)](#實測性能與視覺化曲線)
-[![Binary Size](https://img.shields.io/badge/Single%20Binary-1.31%20MB-6366f1?style=flat)](#30-秒極速上手)
+[![Binary Size](https://img.shields.io/badge/Wheel%20%2F%20CLI-473%20KiB%20%2F%201.31%20MB-6366f1?style=flat)](#30-秒極速上手)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20Apache--2.0-blue?style=flat)](LICENSE-MIT)
 
 </div>
@@ -23,7 +24,7 @@
 
 ## 什麼是 CrystalStore？
 
-**CrystalStore（晶體儲存引擎 `v0.4.0`）** 由 **東營昕睿資訊科技有限公司（Xinrui InfoTech Co., Ltd.）** 開源，以 **0 第三方依賴、僅 `1.31 MB` 的純 Rust 單檔引擎** 提供高度內聚的一體化加密 AI 知識資料庫：
+**CrystalStore（晶體儲存引擎 `v0.5.0`）** 由 **東營昕睿資訊科技有限公司（Xinrui InfoTech Co., Ltd.）** 開源，以 **0 第三方依賴、僅 `473 KiB` Python Wheel / `1.31 MB` 純 Rust 單檔引擎** 提供高度內聚的一體化加密 AI 知識資料庫：
 
 - 🏗️ **`crystal-db`（統一資料庫門面 — 推薦入口）**：單一目錄統一託管 **私有加密 Vault + 3 層 LSM + 0-VRAM HDC + 零 FP16 記憶體磁碟密文重排 ANN**，原生支援 **4 路確定性 RRF 融合**、跨通道墓碑覆蓋、真實 `.jsonl`/`.fvecs` 外部向量直入與一鍵 `verify_all()` 全棧校驗。
 - 🔐 **`crystal-vault`（全棧統一基石 + 私有加密 CRUD）**：純 Rust RFC 驗證的 **XChaCha20-Poly1305 + HKDF-SHA256 + `SCRYP002` + 共享 CRC32C**，並將 **`BlockStorage`（含單句柄批次 `read_ranges`）、`AeadCipher`、`KeyProvider`、`EnvelopeReader`、`MemoryBlockStorage`** 下沉為全棧唯一底座，同時提供完整 CRUD、`a/b/c` 分類樹與 **~3 ms 密碼學銷毀**。
@@ -39,6 +40,11 @@
 ## 30 秒極速上手
 
 ```bash
+# Python 零依賴一鍵安裝（~473 KiB Wheel，支援 Python 3.8–3.14 & 零拷貝 NumPy）
+pip install crystal-store
+```
+
+```bash
 git clone https://github.com/xinruixinxi/crystal-store.git
 cd crystal-store
 
@@ -50,11 +56,11 @@ cargo run --release --bin crystal -- db verify --dir ./my_db --key-file ./master
 # 2) 10K × 1024d RaBitQ + 零 FP16 記憶體磁碟重排 + ColPali MaxSim 實測
 cargo run --release --bin crystal -- ann bench --vecs 10000 --dims 1024 --queries 50 --encrypted
 
-# 3) 執行 v0.4.0 零檔案系統 SPI 與統一 4 路 RRF 範例
+# 3) 執行零檔案系統 SPI 與統一 4 路 RRF 範例
 cargo run --release --example v04_unified_crystal_db_demo
 ```
 
-> Windows 使用者亦可自 [Releases](https://github.com/xinruixinxi/crystal-store/releases/latest) 直接下載 **`1.31 MB`** 預編譯單檔 `crystal-v0.4.0-x86_64-pc-windows-msvc.exe` 免裝 Rust 體驗。完整指令與深度評測請見 [docs/QUICKSTART.md](docs/QUICKSTART.md)、[docs/COMPARISON.md](docs/COMPARISON.md) 與 [SPEC.md](SPEC.md)。
+> Windows 使用者亦可自 [Releases](https://github.com/xinruixinxi/crystal-store/releases/latest) 直接下載 **`1.31 MB`** 預編譯單檔 `crystal-v0.5.0-x86_64-pc-windows-msvc.exe` 免裝 Rust 體驗。完整指令與深度評測請見 [docs/QUICKSTART.md](docs/QUICKSTART.md)、[docs/COMPARISON.md](docs/COMPARISON.md) 與 [SPEC.md](SPEC.md)。
 
 ---
 
@@ -82,16 +88,16 @@ cargo run --release --example v04_unified_crystal_db_demo
 
 ## 與主流方案對比及演進路線
 
-| 維度 | **CrystalStore (`v0.4.0`)** | Qdrant / Milvus | Elasticsearch | LanceDB | SQLite (`FTS5`+`vec`) |
+| 維度 | **CrystalStore (`v0.5.0`)** | Qdrant / Milvus | Elasticsearch | LanceDB | SQLite (`FTS5`+`vec`) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **VRAM / 6,200 萬文件 RAM** | **0 MB / `< 200 MB`** | 高 / ~128–256 GB | 0 MB / ~64–128 GB | 可選 / ~15–20 GB | 0 MB / 單寫鎖 |
 | **1024d 向量記憶體（100 萬）** | **1b `130 MB` (`30.1×`) / 4b `500 MB` (`7.8×`) · 0 B FP16** | ~6–8 GB | ~4–5 GB | ~1–2 GB | ~4 GB |
 | **深度語意 & ColPali 多模態** | **4b `100.0%`（磁碟重排 `1.93 ms`）· 2% 過濾 `100%` · ColPali `21.3×`** | ⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐ | ⭐⭐ |
 | **塊級加密 + 1 秒銷毀** | **原生 `SCRYP002` (`261 MB/s`) + `2.8 ms` 銷毀** | 外部 | 商業版 | 外部 | SQLCipher |
-| **外部依賴 / 單檔體積** | **0 crate · `1.31 MB`** | 數百依賴 | JVM >500 MB | 數百依賴 | C + 擴充 |
+| **外部依賴 / 單檔體積** | **0 crate · `473 KiB` Wheel / `1.31 MB` CLI** | 數百依賴 | JVM >500 MB | 數百依賴 | C + 擴充 |
 
 - **坦誠邊界**：開源核心聚焦單機/邊緣嵌入式儲存，不內建 Raft 多副本共識與高頻隨機單行 OLTP；不捆綁神經模型權重（透過 `.jsonl`/`.fvecs` 接入外部嵌入）；密碼學原語尚未經第三方獨立稽核（見 [SECURITY.md](SECURITY.md)）。
-- **路線圖**：**`v0.4.0`（初始開源版本：統一 `crystal-db` + 底座 SPI + 3 層 LSM + 0-VRAM HDC + 零 FP16 記憶體磁碟密文重排 ANN + `1.31 MB` 模組化單檔）✅** → `v0.5.0`（Python PyO3 / TypeScript WASM / 本地 MCP）→ `v0.6.0`（多核並行 Vamana 構圖）。
+- **路線圖**：`v0.4.0`（初始開源版本：統一 `crystal-db` + 底座 SPI + 3 層 LSM + 0-VRAM HDC + 零 FP16 記憶體磁碟密文重排 ANN）✅ → **`v0.5.0`（零依賴 Python SDK：`pip install crystal-store` · `~473 KiB` 跨平台 Wheel）✅** → `v0.6.0`（多核並行 Vamana 構圖 / TypeScript WASM / 本地 MCP）。
 
 ---
 

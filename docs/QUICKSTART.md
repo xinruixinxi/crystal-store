@@ -1,17 +1,43 @@
-# CrystalStore 实战手册（Quickstart & Cookbook · `v0.4.0`）
+# CrystalStore 实战手册（Quickstart & Cookbook · `v0.5.0`）
 
-[← 返回首页 README](../README.md) · [深度性能对比](COMPARISON.md) · [二进制规范](../SPEC.md) · [安全架构](../SECURITY.md)
+[← 返回首页 README](../README.md) · [Python SDK 说明](../bindings/python/README.md) · [深度性能对比](COMPARISON.md) · [二进制规范](../SPEC.md) · [安全架构](../SECURITY.md)
 
-本手册按“从推荐一站式入口到底层独立模块”的顺序提供可直接复制执行的命令与 Rust 接入示例。
+本手册按“Python 一键安装 → 统一 CLI 一站式入口 → 底层独立模块”的顺序提供可直接复制执行的命令与接入示例。
 
 ---
 
-## 1. 获取 `crystal` 单文件工具（`1.31 MB` · 0 外部依赖）
+## 1. 安装方式（Python SDK / 预编译单文件 / 源码构建）
 
-### 方式 A：直接下载预编译单文件（Windows）
-前往 [GitHub Releases](https://github.com/xinruixinxi/crystal-store/releases/latest) 下载 `crystal-v0.4.0-x86_64-pc-windows-msvc.exe`（可重命名为 `crystal.exe` 放入任意目录直接运行）。
+### 方式 A：Python 一键安装（推荐，`0` Python 依赖 · `~473 KiB` Wheel）
 
-### 方式 B：从源码构建（Linux / macOS / Windows，离线可编）
+```bash
+pip install crystal-store
+```
+
+```python
+from crystal_store import CrystalDb, CrystalAnn, MultiVecIndex, CrystalVault
+
+# 1. 统一 CrystalDb（4 路 RRF + SCRYP002 加密 + 墓碑屏蔽）
+with CrystalDb.open("./my_db", namespace="prod", key_file="./master.key") as db:
+    db.ingest_docs([
+        {"category": "infra/rpc", "title": "旧版超时", "body": "网关默认 30 秒超时。"},
+        {"category": "ai/ann", "title": "零 FP16 内存 ANN", "body": "RaBitQ + 磁盘密文精排。"},
+    ])
+    db.rebuild_hdc()
+    db.attach_embeddings_file("./embeddings.jsonl", bits=4)  # 也支持 db.attach_embeddings([(id, vec), ...])
+    db.upsert_private(category="infra/rpc", title="2026 超时规范", body="5 秒熔断。", override_key="doc:1")
+    print(db.query(text="RaBitQ 密文精排", top_k=5))
+    print(db.verify_all())
+
+# 2. 独立 Zero-FP16-RAM 加密 CrystalAnn & 多模态 ColPali MaxSim
+with CrystalAnn.open("./vecs.cvec.scryp", key_file="./master.key", ram_only=True) as ann:
+    print(ann.search(query_vec, top_k=10))
+```
+
+### 方式 B：直接下载预编译单文件（Windows · `1.31 MB`）
+前往 [GitHub Releases](https://github.com/xinruixinxi/crystal-store/releases/latest) 下载 `crystal-v0.5.0-x86_64-pc-windows-msvc.exe`（可重命名为 `crystal.exe` 放入任意目录直接运行）。
+
+### 方式 C：从源码构建（Linux / macOS / Windows，离线可编）
 ```bash
 git clone https://github.com/xinruixinxi/crystal-store.git
 cd crystal-store

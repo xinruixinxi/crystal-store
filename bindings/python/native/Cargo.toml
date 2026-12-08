@@ -1,0 +1,27 @@
+[package]
+name = "crystal-store-ffi"
+version = "0.5.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/xinruixinxi/crystal-store"
+authors = ["Xinrui InfoTech Co., Ltd. (东营昕睿信息科技有限公司)"]
+description = "Zero-dependency pure-Rust C-ABI native library powering the CrystalStore Python SDK (pip install crystal-store) and foreign-language bindings."
+
+[lib]
+name = "crystal_store_ffi"
+crate-type = ["cdylib"]
+
+[dependencies]
+crystal-vault = { path = "../../../crates/crystal-vault" }
+crystal-lsm = { path = "../../../crates/crystal-lsm" }
+crystal-hdc = { path = "../../../crates/crystal-hdc" }
+crystal-ann = { path = "../../../crates/crystal-ann" }
+crystal-db = { path = "../../../crates/crystal-db" }
+# Strictly ZERO third-party external crate dependencies!
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

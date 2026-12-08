@@ -219,13 +219,13 @@
   </text>
 
   <rect x="614" y="68" width="96" height="32" rx="16" fill="#0f2942" stroke="#2688FF" stroke-opacity="0.75"/>
-  <text x="662" y="89" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#60a5fa">v0.4.0</text>
+  <text x="662" y="89" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#60a5fa">v0.5.0</text>
 
   <rect x="722" y="68" width="194" height="32" rx="16" fill="#2b170e" stroke="#F4622B" stroke-opacity="0.72"/>
   <text x="819" y="89" text-anchor="middle" font-family="&#x27;JetBrains Mono&#x27;, &#x27;Fira Code&#x27;, Consolas, &#x27;Courier New&#x27;, monospace" font-size="13" font-weight="700" fill="#fb923c">Xinrui InfoTech</text>
 
   <text x="254" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#e2e8f0">Zero-Dependency · 0 MB VRAM · Unified Encrypted AI Knowledge DB</text>
-  <text x="254" y="182" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="13.8" fill="#94a3b8">CrystalDb 4-Way RRF · Bedrock SPI · Disk-Backed Encrypted RaBitQ &amp; ColPali ANN</text>
+  <text x="254" y="182" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="13.8" fill="#94a3b8">pip install crystal-store · 4-Way RRF · Disk-Backed Encrypted RaBitQ &amp; ColPali ANN</text>
 
   <!-- 4 Bottom Metric Cards -->
   <g transform="translate(64, 228)">

@@ -11,10 +11,11 @@
 <br/>
 
 [![CI](https://github.com/xinruixinxi/crystal-store/actions/workflows/ci.yml/badge.svg)](https://github.com/xinruixinxi/crystal-store/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/crystal-store?color=3776ab&label=PyPI)](https://pypi.org/project/crystal-store/)
 [![Release](https://img.shields.io/github/v/release/xinruixinxi/crystal-store?color=2688FF&label=Release)](https://github.com/xinruixinxi/crystal-store/releases/latest)
 [![Zero Dependencies](https://img.shields.io/badge/External%20Crates-0-10b981?style=flat)](Cargo.lock)
 [![VRAM](https://img.shields.io/badge/VRAM-0%20MB-f4622b?style=flat)](#实测性能总览与可视化曲线)
-[![Binary Size](https://img.shields.io/badge/Single%20Binary-1.31%20MB-6366f1?style=flat)](#30-秒极速上手)
+[![Binary Size](https://img.shields.io/badge/Wheel%20%2F%20CLI-473%20KiB%20%2F%201.31%20MB-6366f1?style=flat)](#30-秒极速上手)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20Apache--2.0-blue?style=flat)](LICENSE-MIT)
 
 <p>
@@ -37,7 +38,7 @@
 
 构建本地 AI 记忆与企业私有知识检索时，开发者往往被迫在两个极端间妥协：传统 HNSW 向量集群在千万级规模下吃掉 **128–256 GB 内存与高额 GPU 显存**；而明文 JSON/SQLite 无法防篡改、做不到合规级 **1 秒密码学销毁**，也难以多机并行构建无损合并。
 
-**CrystalStore（晶体存储引擎 `v0.4.0`）** 由 **东营昕睿信息科技有限公司（Xinrui InfoTech Co., Ltd.）** 开源，以 **0 第三方 crate、仅 `1.31 MB` 的纯 Rust 单文件** 提供一套高度内聚、全栈共享 SPI 底座的一体化 AI 知识数据库：
+**CrystalStore（晶体存储引擎 `v0.5.0`）** 由 **东营昕睿信息科技有限公司（Xinrui InfoTech Co., Ltd.）** 开源，以 **0 第三方 crate、仅 `473 KiB` Python Wheel / `1.31 MB` 纯 Rust 单文件** 提供一套高度内聚、全栈共享 SPI 底座的一体化 AI 知识数据库：
 
 - 🏗️ **`crystal-db`（统一数据库门面 — 推荐入口）**：单目录统一托管 **私有加密 Vault + 3 层 LSM + 0-VRAM HDC + 零 FP16 内存磁盘密文重排 ANN**；原生提供 **4 路确定性 RRF 融合**、跨全通道 **墓碑覆盖（Tombstone Override）**、真实 **`.jsonl`/`.fvecs` 外部向量直入** 与一键 **`verify_all()`** 全栈校验。
 - 🔐 **`crystal-vault`（全栈统一基石 + 私有加密 CRUD）**：纯 Rust RFC 校验的 **XChaCha20-Poly1305 + HKDF-SHA256 + `SCRYP002` + 共享 CRC32C**；将 **`BlockStorage`（含单句柄批量 `read_ranges`）、`AeadCipher`、`KeyProvider`、`EnvelopeReader`、`MemoryBlockStorage`** 下沉为全栈唯一底座，并提供完整加密 CRUD、`a/b/c` 多级分类与 **~3 ms 密码学销毁（Crypto-Shredding）**。
@@ -52,19 +53,45 @@
 
 ## 30 秒极速上手
 
-### 方式一：免装 Rust，直接下载预编译单文件（Windows 五引擎合一仅 `1.31 MB`）
+### 方式一：Python 一键安装（`pip install crystal-store` · `0` Python 依赖 · `~473 KiB` Wheel）
 
-前往 [GitHub Releases](https://github.com/xinruixinxi/crystal-store/releases/latest) 下载 `crystal-v0.4.0-x86_64-pc-windows-msvc.exe`（无需准备任何语料，两条命令复现全栈与零 FP16 内存磁盘重排基准）：
+支持 **Python 3.8–3.14**（Windows / Linux `manylinux` / macOS Apple Silicon & Intel），兼容原生 `list[float]`、`array('f')` 与零拷贝 `numpy.ndarray(dtype=np.float32)`：
+
+```bash
+pip install crystal-store
+```
+
+```python
+from crystal_store import CrystalDb, CrystalAnn, MultiVecIndex, CrystalVault
+
+with CrystalDb.open("./my_db", namespace="prod", key_file="./master.key") as db:
+    db.ingest_docs([
+        {"category": "infra/rpc", "title": "旧版超时策略", "body": "默认网关超时 30 秒。"},
+        {"category": "ai/ann", "title": "磁盘密文重排 RaBitQ", "body": "零 FP16 内存 + SCRYP002 密文精排。"},
+    ])
+    db.rebuild_hdc()                                      # 0-VRAM 4096-bit HDC（512 B/doc）
+    db.attach_embeddings([(1, emb1), (2, emb2)], bits=4)  # 零 FP16 内存常驻 + 磁盘密文重排
+    db.upsert_private(
+        category="infra/rpc", title="2026 生产超时规范",
+        body="升级为 5 秒自适应熔断。", override_key="doc:1",
+    )
+    rep = db.query(text="RaBitQ 密文精排", embedding=q_vec, top_k=5)
+    print(rep.hits, db.verify_all())
+```
+
+### 方式二：免装 Rust，直接下载预编译单文件（Windows 五引擎合一仅 `1.31 MB`）
+
+前往 [GitHub Releases](https://github.com/xinruixinxi/crystal-store/releases/latest) 下载 `crystal-v0.5.0-x86_64-pc-windows-msvc.exe`（无需准备任何语料，两条命令复现全栈与零 FP16 内存磁盘重排基准）：
 
 ```bash
 # 1) 5 秒复现 Vault 加密 + LSM 分片 + 4096-bit HDC 全量压测
-./crystal-v0.4.0-x86_64-pc-windows-msvc.exe bench --docs 20000 --encrypted
+./crystal-v0.5.0-x86_64-pc-windows-msvc.exe bench --docs 20000 --encrypted
 
 # 2) 复现 10K × 1024d RaBitQ 1b/4b + 零 FP16 内存磁盘密文重排 + 2% 过滤 + ColPali MaxSim
-./crystal-v0.4.0-x86_64-pc-windows-msvc.exe ann bench --vecs 10000 --dims 1024 --queries 50 --encrypted
+./crystal-v0.5.0-x86_64-pc-windows-msvc.exe ann bench --vecs 10000 --dims 1024 --queries 50 --encrypted
 ```
 
-### 方式二：统一 `crystal db` 一站式实战（Linux / macOS / Windows，0 外部依赖）
+### 方式三：统一 `crystal db` Rust CLI 实战（Linux / macOS / Windows，0 外部依赖）
 
 ```bash
 git clone https://github.com/xinruixinxi/crystal-store.git
@@ -149,7 +176,7 @@ crystal hdc hybrid     --dir ./lsm_dir --q "encrypting cryptography" --top 5
 
 ## 与主流引擎全方位对比
 
-| 维度 | **CrystalStore (`v0.4.0`)** | Qdrant / Milvus | Elasticsearch | LanceDB | SQLite (`FTS5`+`vec`) | FAISS |
+| 维度 | **CrystalStore (`v0.5.0`)** | Qdrant / Milvus | Elasticsearch | LanceDB | SQLite (`FTS5`+`vec`) | FAISS |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **显存需求 (VRAM)** | **0 MB** | 高（GPU/大规模 HNSW） | 0 MB | 可选 GPU | 0 MB | 常需 GPU |
 | **6,200 万文档内存** | **< 200 MB**（788B 路由） | ~128–256 GB | ~64–128 GB | ~15–20 GB | 单文件写锁 | 30–250 GB |
@@ -204,7 +231,8 @@ flowchart TB
 | [`crates/crystal-ann`](crates/crystal-ann) | 独立解耦的 RaBitQ 1b/4b + FWHT + Filtered Vamana + Zero-FP16-RAM 磁盘密文重排 + ColPali MaxSim + `VectorScorer` SPI |
 | [`crates/crystal-db`](crates/crystal-db) | 统一 `CrystalDb` 门面：单目录 4 引擎编排、4 路 RRF + 跨通道墓碑、`.fvecs`/`.jsonl` 真实向量导入与 `verify_all()` |
 | [`crates/crystal-cli`](crates/crystal-cli) | 模块化单文件 CLI（`src/cmd/{db,ann,vault,lsm,hdc,bench}.rs`，`1.31 MB`）与 5 套端到端 Rust 示例 |
-| [`docs/QUICKSTART.md`](docs/QUICKSTART.md) | 零门槛实战手册（`crystal db` / `crystal ann` / `vault` / `lsm` / `hdc` 完整命令与示例） |
+| [`bindings/python`](bindings/python) | 零依赖 Python SDK（`pip install crystal-store` · 纯 Rust C-ABI `cdylib` · `~473 KiB` Wheel · 支持 Python 3.8–3.14 & 零拷贝 NumPy） |
+| [`docs/QUICKSTART.md`](docs/QUICKSTART.md) | 零门槛实战手册（Python SDK + `crystal db` / `ann` / `vault` / `lsm` / `hdc` 完整命令与示例） |
 | [`docs/COMPARISON.md`](docs/COMPARISON.md) | 深度竞品评测、全套实测表、落盘代价量化与选型决策树（[English](docs/COMPARISON.en.md)） |
 | [`SPEC.md`](SPEC.md) | 全部二进制容器 wire format、SPI 契约与 `CrystalDb` 布局规范（`v4.0`） |
 | [`SECURITY.md`](SECURITY.md) | 密码学原语、RFC 向量、威胁模型、审计透明声明与漏洞披露 |
@@ -212,8 +240,8 @@ flowchart TB
 ### 演进路线图
 
 - [x] **`v0.4.0`** *(初始开源版本)*：统一 `crystal-db`（4 路 RRF + 跨通道墓碑 + `.fvecs`/`.jsonl`）· 全栈共享 SPI 底座（`crystal-vault` `SCRYP002` + 批量 `read_ranges` + `VectorScorer`）· 三层 LSM（788B 零内存路由）· 0-VRAM 4096-bit HDC · 真·零 FP16 内存磁盘密文重排 RaBitQ/Vamana/ColPali ANN · 模块化 `1.31 MB` 单文件 CLI
-- [ ] **`v0.5.0`**：多语言生态套件 — Python PyO3（`pip install crystal-store`）、TypeScript/WASM 绑定与本地 MCP Server 适配器
-- [ ] **`v0.6.0`**：多核并行 Vamana 构图与可选硬件加速扩展插件（AVX-512 / NEON / `io_uring`）
+- [x] **`v0.5.0`**：零依赖纯 Rust Python SDK（`pip install crystal-store` · 0 第三方 crate · 0 Python 依赖 · `~473 KiB` 跨平台 Wheel · 支持 `CrystalDb` / `CrystalAnn` / `MultiVecIndex` / `CrystalVault` & 零拷贝 NumPy · PyPI Trusted Publishing 自动化发布）
+- [ ] **`v0.6.0`**：多核并行 Vamana 构图、TypeScript/WASM 与本地 MCP Server 适配器、可选硬件加速插件（AVX-512 / NEON / `io_uring`）
 
 ---
 

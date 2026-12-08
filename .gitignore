@@ -1,4 +1,12 @@
 /target/
+bindings/python/native/target/
+bindings/python/dist/
+bindings/python/build/
+**/__pycache__/
+*.pyc
+*.pyo
+*.whl
+*.egg-info/
 **/*.rs.bk
 *.scryp
 *.key
