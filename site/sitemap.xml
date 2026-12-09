@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <!-- 5 Multilingual Home Hubs (Full hreflang cross-mesh) -->
+  <url>
+    <loc>https://xinruixinxi.github.io/crystal-store/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://xinruixinxi.github.io/crystal-store/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinruixinxi.github.io/crystal-store/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://xinruixinxi.github.io/crystal-store/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xinruixinxi.github.io/crystal-store/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xinruixinxi.github.io/crystal-store/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinruixinxi.github.io/crystal-store/en/"/>
+  </url>
+  <url>
+    <loc>https://xinruixinxi.github.io/crystal-store/en/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://xinruixinxi.github.io/crystal-store/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinruixinxi.github.io/crystal-store/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://xinruixinxi.github.io/crystal-store/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xinruixinxi.github.io/crystal-store/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xinruixinxi.github.io/crystal-store/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinruixinxi.github.io/crystal-store/en/"/>
+  </url>
+  <url>
+    <loc>https://xinruixinxi.github.io/crystal-store/zh-tw/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://xinruixinxi.github.io/crystal-store/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinruixinxi.github.io/crystal-store/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://xinruixinxi.github.io/crystal-store/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xinruixinxi.github.io/crystal-store/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xinruixinxi.github.io/crystal-store/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinruixinxi.github.io/crystal-store/en/"/>
+  </url>
+  <url>
+    <loc>https://xinruixinxi.github.io/crystal-store/ja/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://xinruixinxi.github.io/crystal-store/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinruixinxi.github.io/crystal-store/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://xinruixinxi.github.io/crystal-store/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xinruixinxi.github.io/crystal-store/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xinruixinxi.github.io/crystal-store/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinruixinxi.github.io/crystal-store/en/"/>
+  </url>
+  <url>
+    <loc>https://xinruixinxi.github.io/crystal-store/ko/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://xinruixinxi.github.io/crystal-store/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinruixinxi.github.io/crystal-store/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://xinruixinxi.github.io/crystal-store/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xinruixinxi.github.io/crystal-store/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xinruixinxi.github.io/crystal-store/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinruixinxi.github.io/crystal-store/en/"/>
+  </url>
+
+  <!-- 4 Deep Technical Pillar Pages (HDC, LSM/SCRYP002 Filesystem, RaBitQ/DiskANN/ColPali, Multi-Language FFI & SPI) -->
+  <url>
+    <loc>https://xinruixinxi.github.io/crystal-store/tech/hdc.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://xinruixinxi.github.io/crystal-store/tech/storage-filesystem.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://xinruixinxi.github.io/crystal-store/tech/rabitq-diskann-colpali.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://xinruixinxi.github.io/crystal-store/tech/python-ffi-spi.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+</urlset>

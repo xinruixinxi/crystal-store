@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CrystalStore — Zero-Dependency Pure-Rust Encrypted AI Knowledge &amp; Vector DB (0 MB VRAM)</title>
+  <meta name="description" content="CrystalStore (pip install crystal-store, 473 KiB wheel, 0 dependencies): unified pure-Rust encrypted AI database combining SCRYP002 seekable XChaCha20-Poly1305 filesystem, 3-tier LSM (788B router, 62.39M docs in 228 ms), 4096-bit Binary HDC (20.62M vec/s), and Zero-FP16-RAM Disk-Backed RaBitQ/Vamana/ColPali ANN.">
+  <meta name="keywords" content="CrystalStore,crystal-store,Rust vector database,zero-dependency vector db,Hyperdimensional Computing,Binary HDC,LSM filesystem,SCRYP002,XChaCha20-Poly1305,RaBitQ,DiskANN,Vamana,ColPali MaxSim,local RAG,pip install crystal-store">
+  <link rel="canonical" href="https://xinruixinxi.github.io/crystal-store/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://xinruixinxi.github.io/crystal-store/">
+  <link rel="alternate" hreflang="en" href="https://xinruixinxi.github.io/crystal-store/en/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://xinruixinxi.github.io/crystal-store/zh-tw/">
+  <link rel="alternate" hreflang="ja" href="https://xinruixinxi.github.io/crystal-store/ja/">
+  <link rel="alternate" hreflang="ko" href="https://xinruixinxi.github.io/crystal-store/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://xinruixinxi.github.io/crystal-store/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="CrystalStore — Zero-Dep Pure-Rust Encrypted AI Knowledge &amp; Vector DB">
+  <meta property="og:description" content="0 external crates, 0 Python deps (473 KiB wheel), 0 MB VRAM: SCRYP002 encrypted storage + 788B-RAM LSM + 4096-bit HDC + Zero-FP16-RAM Disk RaBitQ &amp; ColPali ANN.">
+  <meta property="og:url" content="https://xinruixinxi.github.io/crystal-store/en/">
+  <meta property="og:image" content="https://xinruixinxi.github.io/crystal-store/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "SoftwareSourceCode"],
+    "name": "CrystalStore",
+    "alternateName": "crystal-store",
+    "softwareVersion": "0.5.0",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Windows, Linux, macOS",
+    "programmingLanguage": ["Rust", "Python", "C"],
+    "license": "https://opensource.org/licenses/MIT",
+    "codeRepository": "https://github.com/xinruixinxi/crystal-store",
+    "downloadUrl": "https://pypi.org/project/crystal-store/",
+    "url": "https://xinruixinxi.github.io/crystal-store/en/",
+    "image": "https://xinruixinxi.github.io/crystal-store/og-card.png",
+    "author": { "@type": "Organization", "name": "Xinrui InfoTech Co., Ltd." }
+  }
+  </script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="./"><span class="c1">Crystal</span><span class="c2">Store</span> <span class="ver">v0.5.0</span></a>
+    <nav class="nav-links">
+      <a href="../tech/hdc.html">4096-Bit HDC</a>
+      <a href="../tech/storage-filesystem.html">LSM &amp; SCRYP002 FS</a>
+      <a href="../tech/rabitq-diskann-colpali.html">RaBitQ &amp; ColPali ANN</a>
+      <a href="../tech/python-ffi-spi.html">FFI &amp; SPI</a>
+      <a href="https://github.com/xinruixinxi/crystal-store/wiki/EN-Home">Wiki (EN)</a>
+      <a href="https://pypi.org/project/crystal-store/">PyPI</a>
+      <a href="https://github.com/xinruixinxi/crystal-store">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="lang-bar">
+    <span>Language:</span>
+    <a href="../">简体中文</a>
+    <a class="active" href="./">English</a>
+    <a href="../zh-tw/">繁體中文</a>
+    <a href="../ja/">日本語</a>
+    <a href="../ko/">한국어</a>
+  </div>
+
+  <section class="hero">
+    <h1>Zero-Dependency, 0 MB VRAM, Pure-Rust Encrypted AI Knowledge &amp; Vector Database</h1>
+    <p class="lead">
+      <strong>CrystalStore</strong> unifies an <strong>RFC-verified <code>SCRYP002</code> encrypted filesystem &amp; Vault</strong>, a <strong>3-tier immutable LSM engine with a 788-byte-RAM global router</strong>, <strong>0-VRAM 4096-bit Binary Hyperdimensional Computing (HDC)</strong>, and <strong>Zero-FP16-RAM Disk-Backed Encrypted RaBitQ / Filtered Vamana / ColPali ANN</strong> — with strictly <code>0</code> external Rust crates and <code>0</code> Python runtime dependencies.
+    </p>
+    <div class="cta-row">
+      <div class="cmd-box"><span class="prompt">$</span>pip install crystal-store</div>
+      <a class="btn primary" href="https://github.com/xinruixinxi/crystal-store">GitHub Repository</a>
+      <a class="btn" href="https://github.com/xinruixinxi/crystal-store/wiki/EN-Home">English Wiki Cookbook</a>
+      <a class="btn" href="https://pypi.org/project/crystal-store/">PyPI (473 KiB)</a>
+    </div>
+    <div class="metrics">
+      <div class="metric"><div class="num orange">0 Crates / 473 KiB</div><div class="desc">Pure Rust std · 0 Python deps · Win / Linux / macOS wheels</div></div>
+      <div class="metric"><div class="num cyan">0-FP16-RAM · 100%</div><div class="desc">10K×1024d disk rerank 1.93 ms plain / 13.69 ms SCRYP002</div></div>
+      <div class="metric"><div class="num blue">20.62M vec/s HDC</div><div class="desc">4096-bit zero-weight binary HDC · 512 B/doc · 0 MB VRAM</div></div>
+      <div class="metric"><div class="num green">228 ms / 62.39M</div><div class="desc">788B-RAM 64-bucket router · ~3 ms crypto-shredding</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Four Core Technical Pillars</h2>
+    <div class="grid-2">
+      <div class="card">
+        <span class="tag">CRYSHDC1 · Binary HDC</span>
+        <h3><a href="../tech/hdc.html">4096-Bit Hyperdimensional Computing (HDC)</a></h3>
+        <p>Zero neural weights, 0 MB VRAM. Deterministic bilingual subword encoding into 512 B/doc binary hypervectors scanned via hardware POPCNT at 20.62M vec/s, with O(1) encrypted random reads (1.62 ms).</p>
+      </div>
+      <div class="card">
+        <span class="tag">SCRYP002 · CRYSHS02 · CRYSN0S3</span>
+        <h3><a href="../tech/storage-filesystem.html">3-Tier Immutable LSM &amp; Seekable Encrypted FS</a></h3>
+        <p>6.10× 64 KiB LZ77 cold compression, 788-byte-RAM global router (62.39M docs boot in 228 ms), seekable XChaCha20-Poly1305 AEAD with 1-bit tamper rejection, 0-byte-touch lossless multi-machine merge, and ~3 ms crypto-shredding.</p>
+      </div>
+      <div class="card">
+        <span class="tag">CRYSVEC2 · RaBitQ · ColPali</span>
+        <h3><a href="../tech/rabitq-diskann-colpali.html">Disk-Backed Encrypted RaBitQ, Vamana &amp; ColPali</a></h3>
+        <p>SIGMOD 2024 RaBitQ (1-bit 30.1× / 4-bit 7.8×) + FWHT + 2%-selectivity Filtered Vamana (100% recall, 0 disconnection) + Zero-FP16-RAM encrypted disk rerank + ColPali MaxSim (21.3× compression, 1.99 ms).</p>
+      </div>
+      <div class="card">
+        <span class="tag">Python · Rust · C-ABI · SPI</span>
+        <h3><a href="../tech/python-ffi-spi.html">Zero-Dep Python SDK, C-ABI FFI &amp; Open-Core SPI</a></h3>
+        <p>Zero-copy NumPy float32 interop in Python 3.8–3.14, native Rust crates, C99 <code>crystal_store.h</code> for C/C++/Go/C#/Node/Java, and dogfooded <code>BlockStorage</code> / <code>AeadCipher</code> / <code>VectorScorer</code> SPI traits.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="https://github.com/xinruixinxi/crystal-store">GitHub</a>
+      <a href="https://github.com/xinruixinxi/crystal-store/wiki/EN-Home">Wiki</a>
+      <a href="https://pypi.org/project/crystal-store/">PyPI</a>
+      <a href="https://github.com/xinruixinxi/crystal-store/blob/main/SPEC.md">SPEC.md</a>
+      <a href="https://github.com/xinruixinxi/crystal-store/blob/main/SECURITY.md">SECURITY.md</a>
+      <a href="../sitemap.xml">sitemap.xml</a>
+      <a href="../llms.txt">llms.txt</a>
+    </div>
+    <div>Copyright © 2026 Xinrui InfoTech Co., Ltd. (东营昕睿信息科技有限公司) · Dual-licensed MIT OR Apache-2.0 · xinrui@88.com</div>
+  </div>
+</footer>
+</body>
+</html>

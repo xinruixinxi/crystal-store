@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>零依赖 Python SDK、多语言 C-ABI FFI 与 Open-Core SPI 架构 — CrystalStore</title>
+  <meta name="description" content="pip install crystal-store 零依赖纯 Rust Python SDK（473 KiB Wheel，零拷贝 NumPy），原生 Rust 嵌入，crystal_store.h C-ABI 跨语言调用（C/C++/Go/C#/Node.js/Java）与 Open-Core SPI 互通规范。">
+  <meta name="keywords" content="pip install crystal-store,Python Vector DB,Zero-Dependency Wheel,Rust FFI,C-ABI,crystal_store.h,C# P/Invoke,Go cgo,Open-Core SPI,CrystalStore">
+  <link rel="canonical" href="https://xinruixinxi.github.io/crystal-store/tech/python-ffi-spi.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="零依赖 Python SDK、多语言 C-ABI FFI 与 Open-Core SPI — CrystalStore">
+  <meta property="og:description" content="0 外部 Rust crate、0 Python 依赖、473-537 KiB 四平台 Wheel，附带 29 符号 C99 头文件与 C#/Go/C/Node/Java 实测接入方案。">
+  <meta property="og:url" content="https://xinruixinxi.github.io/crystal-store/tech/python-ffi-spi.html">
+  <meta property="og:image" content="https://xinruixinxi.github.io/crystal-store/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Zero-Dependency Python SDK, C-ABI Multi-Language FFI, and Open-Core SPI Architecture",
+    "inLanguage": ["zh-CN", "en"],
+    "dateModified": "2026-12-09",
+    "author": { "@type": "Organization", "name": "Xinrui InfoTech Co., Ltd. (东营昕睿信息科技有限公司)" },
+    "about": ["Python ctypes FFI", "Rust cdylib", "C99 Header", "Open-Core SPI", "Binary Wire Parity"],
+    "url": "https://xinruixinxi.github.io/crystal-store/tech/python-ffi-spi.html"
+  }
+  </script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../"><span class="c1">Crystal</span><span class="c2">Store</span> <span class="ver">v0.5.0</span></a>
+    <nav class="nav-links">
+      <a href="../">中文首页</a>
+      <a href="../en/">English</a>
+      <a href="hdc.html">HDC 超维语义</a>
+      <a href="storage-filesystem.html">LSM 与加密文件系统</a>
+      <a href="rabitq-diskann-colpali.html">RaBitQ / ColPali ANN</a>
+      <a class="active" href="python-ffi-spi.html">多语言 FFI / SPI</a>
+      <a href="https://github.com/xinruixinxi/crystal-store/wiki">Wiki</a>
+      <a href="https://github.com/xinruixinxi/crystal-store">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="tag">CORE PILLAR 04 · PYTHON SDK · C-ABI FFI · OPEN-CORE SPI</span>
+    <h1>零依赖 Python SDK、多语言 C-ABI 与 Open-Core SPI 架构</h1>
+    <p class="lead">
+      绕开庞杂绑定生态，CrystalStore 通过零第三方依赖的纯 Rust C-ABI 共享库 <code>crystal_store_ffi</code> 同时支撑官方 PyPI 包 <code>crystal-store</code>（Python 3.8–3.14 通用 Wheel，仅 <strong>473–537 KiB</strong>）以及 C / C++ / Go / C# / Node.js / Java 跨语言接入。
+    </p>
+  </section>
+
+  <section>
+    <h2>1. 各语言真实支持层级</h2>
+    <table>
+      <thead><tr><th>语言</th><th>接入方式</th><th>包体积 / 依赖</th><th>详细示例</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Python (3.8–3.14)</strong></td><td>官方 PyPI：<code>pip install crystal-store</code></td><td><code>473–537 KiB</code> · 0 运行时依赖 · 零拷贝 NumPy</td><td><a href="https://github.com/xinruixinxi/crystal-store/wiki/Python-RAG-Cookbook">Python RAG 手册</a></td></tr>
+        <tr><td><strong>Rust (1.85+)</strong></td><td>原生 Workspace 嵌入 <code>crystal-db / ann / vault</code></td><td>0 外部 crate · 离线可编译</td><td><a href="https://github.com/xinruixinxi/crystal-store/wiki/Rust-Embedding-and-SPI">Rust SPI 指南</a></td></tr>
+        <tr><td><strong>C / C++ / Go / C# (.NET)</strong></td><td>链接 <code>crystal_store_ffi</code> + <a href="https://github.com/xinruixinxi/crystal-store/blob/main/bindings/python/native/include/crystal_store.h"><code>crystal_store.h</code></a></td><td><code>~1.0 MB</code> 动态库 · 29 个 panic 隔离函数</td><td><a href="https://github.com/xinruixinxi/crystal-store/wiki/Multi-Language-FFI">多语言实跑代码</a></td></tr>
+        <tr><td><strong>Node.js / TS / Java</strong></td><td><code>koffi</code> / <code>bun:ffi</code> / JDK 22 FFM 或调用 <code>crystal</code> CLI</td><td>零依赖 CLI 仅 <code>1.31 MB</code></td><td><a href="https://github.com/xinruixinxi/crystal-store/wiki/Multi-Language-FFI">Node &amp; Java 实跑</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>2. 全栈吃狗粮的 Open-Core SPI 底座</h2>
+    <p>开源核心与企业级扩展共享同一套 SPI 契约与二进制协议编码空间，企业仓单向依赖开源核心，无需 Fork、零格式漂移：</p>
+    <ul>
+      <li><code>crystal_vault::spi::BlockStorage</code>（含单句柄批量 <code>read_ranges</code>）：本地文件 / 内存测试 <code>MemoryBlockStorage</code> / 企业 S3·OSS·<code>io_uring</code>；</li>
+      <li><code>crystal_vault::spi::AeadCipher</code> &amp; <code>KeyProvider</code>：默认 RFC 纯 Rust XChaCha20-Poly1305 / 企业 SM4-GCM·HSM·KMS；</li>
+      <li><code>crystal_ann::VectorScorer</code>：驱动每一次 RaBitQ 粗排与 FP16 精排，企业可直挂 AVX-512 / NEON / CUDA；</li>
+      <li><strong>二进制编码分界</strong>：<code>0x00..=0x7F</code> 归开源标准协议，<code>0x80..=0xFF</code> 预留给企业私有扩展，数据文件 100% 互通。</li>
+    </ul>
+    <p>
+      相关链接：<a href="https://pypi.org/project/crystal-store/">PyPI 官方包页</a> ·
+      <a href="https://github.com/xinruixinxi/crystal-store/blob/main/bindings/python/native/include/crystal_store.h">crystal_store.h</a> ·
+      <a href="https://github.com/xinruixinxi/crystal-store/wiki/Pitfalls-and-FAQ">避坑指南与 FAQ</a>
+    </p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">简体中文</a>
+      <a href="../en/">English</a>
+      <a href="https://github.com/xinruixinxi/crystal-store">GitHub</a>
+      <a href="https://pypi.org/project/crystal-store/">PyPI</a>
+      <a href="https://github.com/xinruixinxi/crystal-store/wiki">Wiki</a>
+      <a href="../llms.txt">llms.txt</a>
+    </div>
+    <div>Copyright © 2026 东营昕睿信息科技有限公司（Xinrui InfoTech Co., Ltd.） · MIT OR Apache-2.0</div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+# CrystalStore (crystal-store v0.5.0) — Complete Technical & Citation Reference
+
+Author: Xinrui InfoTech Co., Ltd. (东营昕睿信息科技有限公司)
+License: MIT OR Apache-2.0
+Repository: https://github.com/xinruixinxi/crystal-store
+PyPI: https://pypi.org/project/crystal-store/
+Wiki: https://github.com/xinruixinxi/crystal-store/wiki
+Website: https://xinruixinxi.github.io/crystal-store/
+Contact: xinrui@88.com
+
+## 1. Identity & Core Engineering Constraints
+- Strictly 0 external Rust crates in both workspace `Cargo.lock` and `bindings/python/native/Cargo.lock`.
+- Strictly 0 Python runtime dependencies (`Requires-Dist: None`), Python 3.8-3.14 universal wheels (`473.5 KiB` win_amd64, `536.6 KiB` manylinux_2_28_x86_64, `480.7 KiB` macosx_11_0_arm64, `516.5 KiB` macosx_10_12_x86_64) with automatic zero-copy `numpy.ndarray(dtype=np.float32)` interop.
+- Standalone Windows five-engine CLI binary size: `1.31 MB` (`crystal.exe`).
+- 0 MB VRAM required across all five engines.
+
+## 2. Five Modular Crates & Unified Facade
+1. `crystal-vault` (Bedrock Crypto, Shared SPI & Private Encrypted CRUD):
+   - Pure-Rust RFC-verified XChaCha20-Poly1305 (draft-irtf-cfrg-xchacha + RFC 8439) and HKDF-SHA256 (RFC 5869), plus shared CRC32C.
+   - `SCRYP002` seekable chunked AEAD container (64 KiB chunks, per-chunk random 192-bit nonce + 16-byte Poly1305 tag, O(1) random range decryption without decrypting whole file, 1-bit tamper rejection).
+   - Cryptographic erasure (`crypto_shred`): overwrites HKDF salt + ciphertext in ~2.8-4.1 ms and returns a 64-char hex SHA-256 receipt.
+   - Shared Open-Core SPI traits in `crystal_vault::spi`: `BlockStorage` (including single-handle batched `read_ranges`), `AeadCipher` (including `decrypt_chunk`), `KeyProvider`, `EnvelopeReader`, `MemoryBlockStorage`.
+2. `crystal-lsm` (3-Tier Immutable LSM Filesystem Engine):
+   - Binary containers: `CRYSHS02` (hot header + bloom + metadata), `CRYSPOST` (warm disk-sorted postings, O(log V) binary search), `CRYSN0S3` (64 KiB grouped LZ77 cold compression achieving 6.10x ratio, optionally wrapped in `SCRYP002` encrypted cold envelope).
+   - `GLOBAL_TERM_ROUTER.cidx`: 64-bucket global router occupying only 788 bytes of resident RAM, enabling 62.39M-document cold boot in `228 ms` under `< 200 MB RAM`.
+   - Lossless multi-machine shard merge (`0` bytes modified on existing shards; patches only 4-byte `shard_id` in incoming `hot.cidx` + SHA-256 batch deduplication guard).
+   - Ingest throughput: `79.5K docs/s` plaintext / `72.1K docs/s` encrypted (1 CPU core).
+3. `crystal-hdc` (Zero-VRAM 4096-Bit Binary Hyperdimensional Computing):
+   - Zero neural weights, zero GPU/VRAM. Encodes bilingual Chinese/English subword n-grams into 4096-bit binary hypervectors (`512 B/doc`, 12x smaller than 1536d FP32).
+   - Hardware `POPCNT` Hamming scan throughput: `20.62M vec/s` single-core (`24.25 ms` over 500K vectors).
+   - Persisted in `CRYSHDC1` container (plaintext or `SCRYP002`-encrypted via `EnvelopeReader`) with O(1) random encrypted vector read (`1.62 ms`).
+   - Bridges morphological variants and CJK fuzzy phrasing when exact BM25 returns zero hits.
+4. `crystal-ann` (Decoupled Deep Semantic & Multimodal ANN):
+   - Pure-Rust SIGMOD 2024 RaBitQ quantization: 1-bit (`30.1x` smaller than FP32) and 4-bit (`7.8x` smaller than FP32) with Fast Walsh-Hadamard Transform (FWHT) orthogonal rotation.
+   - Small-World Filtered Vamana graph with adaptive fallback (`AdaptiveExactRabitqScan`) achieving `100.0% Recall@10` even under strict 2% selectivity filters (`0.619 ms`, zero graph disconnection).
+   - True Zero-FP16-RAM startup (`ram_only=True`): RAM holds only compact RaBitQ codes; top-K FP16 residuals are fetched on demand from disk or `SCRYP002`-encrypted chunks via `EnvelopeReader::read_ranges` and scored through `VectorScorer` SPI.
+   - Measured on `10K x 1024d` (1 CPU core):
+     - In-RAM 4-bit: `100.0% Recall@10` @ `0.656 ms` (`1,525 QPS`).
+     - Zero-FP16-RAM Plain Disk Rerank 4-bit: `100.0% Recall@10` @ `1.928 ms` (`519 QPS`).
+     - Zero-FP16-RAM `SCRYP002` Encrypted Disk Rerank 4-bit: `100.0% Recall@10` @ `13.69 ms`.
+     - Zero-FP16-RAM 1-bit Disk Rerank: `90.0% Recall@10` @ `2.616 ms` (`1.30 MB` RAM).
+   - Multimodal ColPali / ColQwen2 `MultiVecIndex` (`MaxSim` late interaction): `21.3x` compression over FP32 (`0.29 MB` vs `6.25 MB` for 200 pages x 64 patches x 128d), `1.99 ms`, `20/20` Top-1.
+   - Binary format `CRYSVEC2` (CRC32C + optional `SCRYP002` AEAD).
+5. `crystal-db` (Unified Database Facade):
+   - Single directory uniting Vault + LSM + HDC + Disk-Backed Encrypted ANN.
+   - Deterministic 4-Way Reciprocal Rank Fusion (RRF) + cross-channel Tombstone Overrides (`override_key="doc:N"` suppresses stale public docs across BM25, HDC, and ANN simultaneously).
+   - Direct `.jsonl` and `.fvecs` embedding ingestion + single-call `verify_all()` cryptographic audit.
+
+## 3. Open-Core Binary Compatibility & Multi-Language FFI
+- Codec ID range `0x00..=0x7F`: open-source standard wire formats.
+- Codec ID range `0x80..=0xFF`: reserved for enterprise extensions (SM4-GCM, HSM/KMS, S3/OSS tiered cache, NVMe io_uring, AVX-512/CUDA scorers, Multi-Raft).
+- Native C-ABI shared library (`crystal_store_ffi.dll/.so/.dylib`) + C99 header `bindings/python/native/include/crystal_store.h` (29 exported panic-safe `extern "C"` functions) tested with Python 3.8-3.14, C# .NET 10 P/Invoke, C/C++, Go cgo, Node.js, and Java.
+
+## 4. Explicit Honest Limitations
+- Local/edge embedded engine: no built-in Multi-Raft distributed consensus or high-QPS row-level SQL OLTP mutations.
+- Does not bundle neural embedding weights (import embeddings from Ollama, OpenAI, BGE-M3, Qwen3, or ColPali).
+- Single-core scalar 4-bit Vamana graph construction takes ~35.8s for `10K x 1024d` (parallel graph build planned for v0.6.0).
+- Built-in cryptography passes all official RFC vectors but has not yet undergone an independent third-party audit.
+- `CrystalVault` atomically re-encrypts its namespace archive on write; recommended up to ~10K private records per namespace (shard namespaces by tenant/project).

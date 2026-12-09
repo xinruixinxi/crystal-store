@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RaBitQ 1b/4b、零 FP16 内存磁盘密文重排 Vamana 与 ColPali 多模态 ANN — CrystalStore</title>
+  <meta name="description" content="纯 Rust 0 依赖实现 SIGMOD 2024 RaBitQ (1-bit 30.1× / 4-bit 7.8×) + FWHT + Small-World Filtered Vamana + 真·零 FP16 内存磁盘密文重排 (100% Recall@10 @ 1.93 ms 明文 / 13.69 ms 密文) + ColPali MaxSim (21.3×)。">
+  <meta name="keywords" content="RaBitQ,DiskANN,Vamana,Filtered ANN,ColPali,ColQwen2,MaxSim,Multimodal Vector Search,CRYSVEC2,Zero-FP16-RAM,Vector Database,CrystalStore,Rust">
+  <link rel="canonical" href="https://xinruixinxi.github.io/crystal-store/tech/rabitq-diskann-colpali.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="RaBitQ 1b/4b + 零 FP16 内存磁盘密文重排 Vamana + ColPali MaxSim — CrystalStore">
+  <meta property="og:description" content="内存零 FP16 原始向量常驻，精排按需解密磁盘密文块达成 100.0% Recall@10；2% 严苛过滤零断图；ColPali 压缩 21.3×。">
+  <meta property="og:url" content="https://xinruixinxi.github.io/crystal-store/tech/rabitq-diskann-colpali.html">
+  <meta property="og:image" content="https://xinruixinxi.github.io/crystal-store/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Zero-FP16-RAM Disk-Backed Encrypted RaBitQ, Filtered Vamana, and ColPali MaxSim in Pure Rust",
+        "inLanguage": ["zh-CN", "en"],
+        "dateModified": "2026-12-09",
+        "author": { "@type": "Organization", "name": "Xinrui InfoTech Co., Ltd. (东营昕睿信息科技有限公司)" },
+        "about": ["RaBitQ", "DiskANN", "Vamana Graph", "ColPali MaxSim", "Encrypted Vector Search", "CRYSVEC2"],
+        "url": "https://xinruixinxi.github.io/crystal-store/tech/rabitq-diskann-colpali.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "什么是 Zero-FP16-RAM 磁盘密文重排 ANN？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "传统向量库常在内存中保留全量 FP32/FP16 原始向量做精排，百万条 1024d 即占用 2-4 GB。CrystalStore 在 ram_only=True 模式下仅将 1-bit (30.1x) 或 4-bit (7.8x) RaBitQ 量化码与轻量图邻接表留在内存，精排时通过单句柄批量 EnvelopeReader::read_ranges 按需只读取 Top-K 候选的磁盘或 SCRYP002 密文 FP16 残差，在 10K x 1024d 上实现 100.0% Recall@10。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../"><span class="c1">Crystal</span><span class="c2">Store</span> <span class="ver">v0.5.0</span></a>
+    <nav class="nav-links">
+      <a href="../">中文首页</a>
+      <a href="../en/">English</a>
+      <a href="hdc.html">HDC 超维语义</a>
+      <a href="storage-filesystem.html">LSM 与加密文件系统</a>
+      <a class="active" href="rabitq-diskann-colpali.html">RaBitQ / ColPali ANN</a>
+      <a href="python-ffi-spi.html">多语言 FFI / SPI</a>
+      <a href="https://github.com/xinruixinxi/crystal-store/wiki">Wiki</a>
+      <a href="https://github.com/xinruixinxi/crystal-store">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="tag">CORE PILLAR 03 · DEEP SEMANTIC &amp; MULTIMODAL ANN (CRYSVEC2)</span>
+    <h1>RaBitQ 1b/4b、零 FP16 内存磁盘密文重排与 ColPali 多模态 ANN</h1>
+    <p class="lead">
+      <code>crystal-ann</code> 是完全独立解耦的纯 Rust 向量检索引擎（仅依赖 <code>crystal-vault</code> SPI 底座），融合 <strong>SIGMOD 2024 RaBitQ</strong>、<strong>快速沃尔什-阿达玛正交旋转（FWHT）</strong>、<strong>Small-World Filtered Vamana</strong> 与 <strong>ColPali / ColQwen2 Multi-Vector MaxSim</strong>，对接任意外部模型（OpenAI / Ollama / BGE-M3 / Qwen3 / SigLIP）。
+    </p>
+    <div class="metrics">
+      <div class="metric"><div class="num orange">30.1× / 7.8×</div><div class="desc">RaBitQ 1-bit / 4-bit 内存压缩 · 100 万 1024d 仅 130–500 MB</div></div>
+      <div class="metric"><div class="num cyan">100.0% @ 1.93ms</div><div class="desc">真·零 FP16 内存磁盘明文精排 · SCRYP002 密文精排 13.69 ms</div></div>
+      <div class="metric"><div class="num blue">2% 过滤 100%</div><div class="desc">自适应策略切换（0.619 ms）彻底杜绝高过滤率图断链</div></div>
+      <div class="metric"><div class="num green">21.3× ColPali</div><div class="desc">视觉 Patch 1-bit 量化 + MaxSim（1.99 ms · 20/20 Top-1）</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>1. <code>10K × 1024d</code> 单核实测对比（含内存态 vs 零 FP16 内存磁盘态）</h2>
+    <table>
+      <thead><tr><th>检索模式</th><th>RAM 中 FP16 占用</th><th>Recall@10</th><th>平均延迟</th><th>单核 QPS</th></tr></thead>
+      <tbody>
+        <tr><td>4-bit RaBitQ + Vamana（内存态精排）</td><td>20 MB</td><td><strong>100.0%</strong></td><td><code>0.656 ms</code></td><td><code>1,525</code></td></tr>
+        <tr><td><strong>4-bit DiskANN + 磁盘明文精排（默认）</strong></td><td><strong>0 B（仅 5.0 MB 量化码）</strong></td><td><strong>100.0%</strong></td><td><code>1.928 ms</code></td><td><code>519</code></td></tr>
+        <tr><td><strong>4-bit DiskANN + <code>SCRYP002</code> 密文磁盘精排</strong></td><td><strong>0 B（仅 5.0 MB 量化码）</strong></td><td><strong>100.0%</strong></td><td><code>13.69 ms</code></td><td><code>73</code></td></tr>
+        <tr><td>1-bit DiskANN + 磁盘精排（极省内存）</td><td><strong>0 B（仅 1.30 MB 量化码）</strong></td><td><code>90.0%</code></td><td><code>2.616 ms</code></td><td><code>382</code></td></tr>
+        <tr><td>2% 严苛条件过滤检索（Adaptive Filter）</td><td>0 B / 可选</td><td><strong>100.0%</strong></td><td><code>0.619 ms</code></td><td><code>1,615</code></td></tr>
+      </tbody>
+    </table>
+    <img class="chart-img" src="../assets/ann_rabitq_recall_curve.svg" alt="RaBitQ 1-Bit/4-Bit Recall@10 vs QPS and ColPali Compression">
+  </section>
+
+  <section>
+    <h2>2. <code>CRYSVEC2</code> 容器与 ColPali 多模态 MaxSim</h2>
+    <ul>
+      <li><strong><code>CRYSVEC2</code></strong>：将头部参数、FWHT 旋转种子、RaBitQ 量化码、Vamana 邻接表与尾部定长 FP16 残差区紧凑封装，逐段校验 <code>CRC32C</code>，并可无缝外包 <code>SCRYP002</code> 认证密文。</li>
+      <li><strong><code>MultiVecIndex</code>（ColPali / ColQwen2）</strong>：将 PDF / 图纸每页 <code>64–1024</code> 个 128d 视觉 Patch 压缩至 1-bit（实测 <code>21.3×</code> 压缩），用纯 Rust 执行标准延迟交互 MaxSim 打分。</li>
+    </ul>
+    <pre><code>from crystal_store import CrystalAnn, MultiVecIndex
+
+# 1) 零 FP16 内存打开加密 .cvec.scryp 并检索
+with CrystalAnn.open("./vecs.cvec.scryp", key_file="./master.key", ram_only=True) as idx:
+    rep = idx.search(query_f32, top_k=10, ef_search=64, oversample=4)
+    print(rep.hits[:3], "chunks_decrypted=", rep.disk_fp16_chunks_decrypted)
+
+# 2) ColPali 多向量 MaxSim
+with MultiVecIndex(dims=128) as mv:
+    mv.push_document(doc_id=14, patches=page_14_patches_f32)
+    print(mv.search_maxsim(query_tokens_f32, top_k=5))</code></pre>
+    <p>
+      深入阅读：<a href="https://github.com/xinruixinxi/crystal-store/wiki/ColPali-Multimodal">ColPali 实跑案例与截图</a> ·
+      <a href="python-ffi-spi.html">下一篇：多语言 C-ABI FFI 与 Open-Core SPI →</a>
+    </p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">简体中文</a>
+      <a href="../en/">English</a>
+      <a href="https://github.com/xinruixinxi/crystal-store">GitHub</a>
+      <a href="https://pypi.org/project/crystal-store/">PyPI</a>
+      <a href="https://github.com/xinruixinxi/crystal-store/wiki">Wiki</a>
+      <a href="../llms.txt">llms.txt</a>
+    </div>
+    <div>Copyright © 2026 东营昕睿信息科技有限公司（Xinrui InfoTech Co., Ltd.） · MIT OR Apache-2.0</div>
+  </div>
+</footer>
+</body>
+</html>

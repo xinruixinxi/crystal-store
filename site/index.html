@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Search Console / Bing Webmaster verification meta tag goes here -->
+  <title>CrystalStore — 零外部依赖 · 0 MB 显存 · 纯 Rust 统一加密 AI 知识与向量数据库</title>
+  <meta name="description" content="CrystalStore (crystal-store v0.5.0) 由东营昕睿信息科技有限公司开源：0 第三方 Rust crate、0 Python 依赖（473 KiB Wheel）、0 MB VRAM。统一融合 SCRYP002 加密文件系统与 Vault、788B 零内存路由三层 LSM、4096-bit 二值超维计算 (HDC) 与零 FP16 内存磁盘密文重排 RaBitQ / Vamana / ColPali ANN。">
+  <meta name="keywords" content="CrystalStore,crystal-store,Rust 向量数据库,零显存向量库,超维计算,HDC,Hyperdimensional Computing,LSM 文件系统,SCRYP002,XChaCha20-Poly1305,RaBitQ,DiskANN,Vamana,ColPali,MaxSim,本地 RAG,pip install crystal-store">
+  <link rel="canonical" href="https://xinruixinxi.github.io/crystal-store/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://xinruixinxi.github.io/crystal-store/">
+  <link rel="alternate" hreflang="en" href="https://xinruixinxi.github.io/crystal-store/en/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://xinruixinxi.github.io/crystal-store/zh-tw/">
+  <link rel="alternate" hreflang="ja" href="https://xinruixinxi.github.io/crystal-store/ja/">
+  <link rel="alternate" hreflang="ko" href="https://xinruixinxi.github.io/crystal-store/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://xinruixinxi.github.io/crystal-store/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="CrystalStore — 零依赖 · 0 MB 显存 · 纯 Rust 加密 AI 知识与向量数据库">
+  <meta property="og:description" content="pip install crystal-store (473 KiB, 0 依赖)：SCRYP002 加密文件系统 + 788B 路由 LSM + 4096-bit HDC 超维语义 + 零 FP16 内存磁盘密文 RaBitQ/ColPali ANN。">
+  <meta property="og:url" content="https://xinruixinxi.github.io/crystal-store/">
+  <meta property="og:image" content="https://xinruixinxi.github.io/crystal-store/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "SoftwareSourceCode"],
+    "name": "CrystalStore",
+    "alternateName": "crystal-store",
+    "softwareVersion": "0.5.0",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Windows, Linux, macOS",
+    "programmingLanguage": ["Rust", "Python", "C"],
+    "license": "https://opensource.org/licenses/MIT",
+    "codeRepository": "https://github.com/xinruixinxi/crystal-store",
+    "downloadUrl": "https://pypi.org/project/crystal-store/",
+    "url": "https://xinruixinxi.github.io/crystal-store/",
+    "image": "https://xinruixinxi.github.io/crystal-store/og-card.png",
+    "description": "Zero-dependency, 0 MB VRAM, pure-Rust unified encrypted AI knowledge and vector database combining SCRYP002 Vault, 3-Tier LSM filesystem (788B router), 4096-Bit Binary HDC, and Zero-FP16-RAM Disk-Backed RaBitQ/Vamana/ColPali ANN.",
+    "author": {
+      "@type": "Organization",
+      "name": "Xinrui InfoTech Co., Ltd. (东营昕睿信息科技有限公司)",
+      "email": "xinrui@88.com"
+    }
+  }
+  </script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="./"><span class="c1">Crystal</span><span class="c2">Store</span> <span class="ver">v0.5.0</span></a>
+    <nav class="nav-links">
+      <a href="tech/hdc.html">HDC 超维语义</a>
+      <a href="tech/storage-filesystem.html">LSM 与加密文件系统</a>
+      <a href="tech/rabitq-diskann-colpali.html">RaBitQ / ColPali ANN</a>
+      <a href="tech/python-ffi-spi.html">多语言 FFI / SPI</a>
+      <a href="https://github.com/xinruixinxi/crystal-store/wiki">实战 Wiki</a>
+      <a href="https://pypi.org/project/crystal-store/">PyPI</a>
+      <a href="https://github.com/xinruixinxi/crystal-store">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="lang-bar">
+    <span>语言 / Language:</span>
+    <a class="active" href="./">简体中文</a>
+    <a href="en/">English</a>
+    <a href="zh-tw/">繁體中文</a>
+    <a href="ja/">日本語</a>
+    <a href="ko/">한국어</a>
+  </div>
+
+  <section class="hero">
+    <h1>零外部依赖 · 0 MB 显存 · 纯 Rust 统一加密 AI 知识与向量数据库</h1>
+    <p class="lead">
+      <strong>CrystalStore</strong> 将 <strong>SCRYP002 加密文件系统与私有保险箱</strong>、<strong>788B 内存路由三层不可变 LSM</strong>、<strong>4096-Bit 二值超维计算（HDC）</strong> 与 <strong>零 FP16 内存磁盘密文重排 RaBitQ / Vamana / ColPali ANN</strong> 统一封装进零第三方依赖的纯 Rust 引擎（Python Wheel 仅 <code>473 KiB</code>，单文件 CLI 仅 <code>1.31 MB</code>）。
+    </p>
+    <div class="cta-row">
+      <div class="cmd-box"><span class="prompt">$</span>pip install crystal-store</div>
+      <a class="btn primary" href="https://github.com/xinruixinxi/crystal-store">GitHub 源码</a>
+      <a class="btn" href="https://github.com/xinruixinxi/crystal-store/wiki">中文实战 Wiki（含实跑截图）</a>
+      <a class="btn" href="https://pypi.org/project/crystal-store/">PyPI (v0.5.0)</a>
+    </div>
+    <div class="metrics">
+      <div class="metric"><div class="num orange">0 Crates / 473 KiB</div><div class="desc">0 第三方 Rust crate · 0 Python 依赖 · 四平台通用 Wheel</div></div>
+      <div class="metric"><div class="num cyan">0-FP16-RAM · 100%</div><div class="desc">10K×1024d 磁盘精排 1.93 ms（SCRYP002 密文 13.69 ms）</div></div>
+      <div class="metric"><div class="num blue">20.62M vec/s HDC</div><div class="desc">4096-bit 零权重超维语义 · 512 B/doc · 0 MB VRAM</div></div>
+      <div class="metric"><div class="num green">228 ms / 62.39M</div><div class="desc">788 字节路由器冷启动 6,239 万文档 · ~3 ms 密码学销毁</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>四大核心技术专题（深度架构与实测）</h2>
+    <div class="grid-2">
+      <div class="card">
+        <span class="tag">CRYSHDC1 · 0 MB VRAM</span>
+        <h3><a href="tech/hdc.html">4096-Bit 二值超维计算 (Binary HDC)</a></h3>
+        <p>不加载任何神经网络权重，用 XOR 绑定、循环移位与多数投票将中英双语子词压成 512 B/doc 超向量，单核 POPCNT 扫描 20.62M vec/s，支持 SCRYP002 单向量 1.62 ms 随机读。</p>
+        <a href="tech/hdc.html">查看 HDC 架构与曲线 →</a>
+      </div>
+      <div class="card">
+        <span class="tag">SCRYP002 · CRYSHS02 · CRYSN0S3</span>
+        <h3><a href="tech/storage-filesystem.html">三层 LSM 文件系统与 SCRYP002 加密容器</a></h3>
+        <p>64 KiB 分组 LZ77 冷压缩（6.10×）、788 字节常驻内存 64 桶全局路由器、RFC 校验 XChaCha20-Poly1305 分块可寻址加密、1-bit 篡改拦截、老分片 0 字节触碰无损合并与 ~3 ms 密码学销毁。</p>
+        <a href="tech/storage-filesystem.html">查看文件系统与容器规范 →</a>
+      </div>
+      <div class="card">
+        <span class="tag">CRYSVEC2 · RaBitQ · ColPali</span>
+        <h3><a href="tech/rabitq-diskann-colpali.html">零 FP16 内存 RaBitQ、Vamana 与 ColPali ANN</a></h3>
+        <p>SIGMOD 2024 RaBitQ（1-bit 30.1× / 4-bit 7.8×）+ FWHT + 2% 严苛过滤零断图 + 真·零 FP16 内存磁盘密文重排 + ColPali 多向量 MaxSim（21.3× 压缩，1.99 ms）。</p>
+        <a href="tech/rabitq-diskann-colpali.html">查看 ANN 实测与代码 →</a>
+      </div>
+      <div class="card">
+        <span class="tag">Python · Rust · C-ABI · SPI</span>
+        <h3><a href="tech/python-ffi-spi.html">零依赖多语言调用与 Open-Core SPI</a></h3>
+        <p>Python 3.8–3.14 零拷贝 NumPy、Rust 原生嵌入、C99 <code>crystal_store.h</code>（C / C++ / Go / C# / Node.js / Java）与开源-企业 100% 二进制互通 SPI 底座。</p>
+        <a href="tech/python-ffi-spi.html">查看多语言 FFI 与 SPI →</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>30 秒 Python 统一 4 路 RRF 混合检索示例</h2>
+    <pre><code>from crystal_store import CrystalDb
+
+with CrystalDb.open("./my_db", namespace="prod", key_file="./master.key", ram_only_ann=True) as db:
+    db.ingest_docs([
+        {"category": "infra/rpc", "title": "2024 旧版超时", "body": "网关默认超时 30 秒。"},
+        {"category": "ai/ann", "title": "磁盘密文 RaBitQ", "body": "零 FP16 内存 + SCRYP002 精排。"},
+    ])
+    db.rebuild_hdc()                                       # 0-VRAM 4096-bit HDC (512 B/doc)
+    db.attach_embeddings([(1, emb1), (2, emb2)], bits=4)   # 或 db.attach_embeddings_file("embs.jsonl")
+    db.upsert_private(category="infra/rpc", title="2026 新版超时规范", body="收紧至 5 秒熔断。", override_key="doc:1")
+    rep = db.query(text="RPC 超时 RaBitQ", embedding=q_vec, top_k=5)
+    print(rep.hits, db.verify_all())</code></pre>
+    <p>更多完整案例（Ollama / BGE-M3 / ColPali / C# P/Invoke / Go cgo / Node.js / Java 与真实终端截屏）请前往 <a href="https://github.com/xinruixinxi/crystal-store/wiki">GitHub 实战 Wiki</a>。</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="https://github.com/xinruixinxi/crystal-store">GitHub 仓库</a>
+      <a href="https://github.com/xinruixinxi/crystal-store/wiki">实战 Wiki</a>
+      <a href="https://pypi.org/project/crystal-store/">PyPI</a>
+      <a href="https://github.com/xinruixinxi/crystal-store/blob/main/SPEC.md">SPEC.md</a>
+      <a href="https://github.com/xinruixinxi/crystal-store/blob/main/SECURITY.md">SECURITY.md</a>
+      <a href="https://github.com/xinruixinxi/crystal-store/blob/main/bindings/python/native/include/crystal_store.h">crystal_store.h</a>
+      <a href="sitemap.xml">sitemap.xml</a>
+      <a href="llms.txt">llms.txt</a>
+    </div>
+    <div>Copyright © 2026 东营昕睿信息科技有限公司（Xinrui InfoTech Co., Ltd.） · MIT OR Apache-2.0 · 联系：xinrui@88.com / 微信 xinruiwulian</div>
+  </div>
+</footer>
+</body>
+</html>

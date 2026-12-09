@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>三层不可变 LSM 文件系统与 SCRYP002 可寻址加密容器 — CrystalStore</title>
+  <meta name="description" content="CrystalStore 底层文件系统与二进制容器架构：CRYSHS02 + CRYSPOST + CRYSN0S3（6.10× 冷压缩）、788 字节内存 64 桶全局路由器（6,239 万文档 228 ms 冷启动）、SCRYP002 XChaCha20-Poly1305 可寻址加密与 ~3 ms 密码学销毁。">
+  <meta name="keywords" content="LSM-Tree,File System,Binary Container,SCRYP002,CRYSHS02,CRYSPOST,CRYSN0S3,XChaCha20-Poly1305,Crypto-Shredding,788B Router,BlockStorage SPI,CrystalStore,Rust">
+  <link rel="canonical" href="https://xinruixinxi.github.io/crystal-store/tech/storage-filesystem.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="三层不可变 LSM 文件系统与 SCRYP002 加密容器 — CrystalStore">
+  <meta property="og:description" content="788 字节常驻内存支撑 6,239 万文档 228 ms 冷启动，6.10× 64 KiB 分组压缩 + SCRYP002 零明文加密 + 老分片 0 字节触碰无损合并。">
+  <meta property="og:url" content="https://xinruixinxi.github.io/crystal-store/tech/storage-filesystem.html">
+  <meta property="og:image" content="https://xinruixinxi.github.io/crystal-store/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "3-Tier Immutable LSM Filesystem, 788-Byte Global Term Router, and SCRYP002 Seekable AEAD Container",
+        "inLanguage": ["zh-CN", "en"],
+        "dateModified": "2026-12-09",
+        "author": { "@type": "Organization", "name": "Xinrui InfoTech Co., Ltd. (东营昕睿信息科技有限公司)" },
+        "about": ["LSM-Tree", "Seekable AEAD Storage", "SCRYP002", "XChaCha20-Poly1305", "Crypto-Shredding", "Zero-RAM Router"],
+        "url": "https://xinruixinxi.github.io/crystal-store/tech/storage-filesystem.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "CrystalStore 如何在不到 200 MB 内存下启动 6,239 万篇文档？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GLOBAL_TERM_ROUTER.cidx 将全局倒排词表划分为 64 个哈希桶，冷启动时仅将 788 字节桶偏移目录加载进 RAM；查询时对目标桶执行磁盘 O(log B) 二分剪枝，直接定位命中的少量分片，实测 6,239 万文档冷启动仅 228 ms。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "SCRYP002 容器如何兼顾磁盘零明文、O(1) 随机读与 1 秒密码学销毁？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SCRYP002 按 64 KiB 分块使用 XChaCha20-Poly1305 加密，每块独立 192-bit 随机 Nonce 与 16 字节认证标签，并经 HKDF-SHA256 按命名空间派生子密钥。随机读只解密命中的单个块；销毁只需覆写命名空间盐值与密文即可在 2.8-4.1 ms 内不可逆失效并生成 SHA-256 审计回执。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../"><span class="c1">Crystal</span><span class="c2">Store</span> <span class="ver">v0.5.0</span></a>
+    <nav class="nav-links">
+      <a href="../">中文首页</a>
+      <a href="../en/">English</a>
+      <a href="hdc.html">HDC 超维语义</a>
+      <a class="active" href="storage-filesystem.html">LSM 与加密文件系统</a>
+      <a href="rabitq-diskann-colpali.html">RaBitQ / ColPali ANN</a>
+      <a href="python-ffi-spi.html">多语言 FFI / SPI</a>
+      <a href="https://github.com/xinruixinxi/crystal-store/wiki">Wiki</a>
+      <a href="https://github.com/xinruixinxi/crystal-store">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="tag">CORE PILLAR 02 · IMMUTABLE LSM FILESYSTEM &amp; SCRYP002 AEAD</span>
+    <h1>三层不可变 LSM 文件系统与 <code>SCRYP002</code> 可寻址加密容器</h1>
+    <p class="lead">
+      摒弃传统内存膨胀的巨型单文件索引，<code>crystal-lsm</code> 与 <code>crystal-vault</code> 通过分片级三层存储（Hot / Warm / Cold）、<strong>788 字节常驻内存路由器</strong>以及 <strong>64 KiB 可寻址 AEAD 密文封装</strong>，实现千万级规模 <code>228 ms</code> 冷启动、多机无损合并与毫秒级密码学销毁。
+    </p>
+    <div class="metrics">
+      <div class="metric"><div class="num orange">788 Bytes</div><div class="desc">64 桶全局路由器常驻内存 · 6,239 万文档 228 ms 启动</div></div>
+      <div class="metric"><div class="num cyan">6.10× Cold</div><div class="desc">64 KiB 分组 LZ77 冷压缩 · 写入 79.5K/s（加密 72.1K/s）</div></div>
+      <div class="metric"><div class="num blue">261.5 MB/s</div><div class="desc">纯 Rust RFC 校验 XChaCha20-Poly1305 · 1-Bit 篡改拦截</div></div>
+      <div class="metric"><div class="num green">~3 ms Shred</div><div class="desc">覆写盐值与密文 · 输出 64 位 SHA-256 合规销毁回执</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>1. 磁盘目录布局与二进制容器协议族（Wire Formats）</h2>
+    <table>
+      <thead><tr><th>容器魔数</th><th>所在层级</th><th>核心结构与性能特性</th></tr></thead>
+      <tbody>
+        <tr><td><code>SCRYP002</code></td><td>全栈加密基石 (<code>crystal-vault</code>)</td><td>XChaCha20-Poly1305 + HKDF-SHA256，64 KiB 分块独立 Nonce/Tag，支持 <code>EnvelopeReader::read_ranges</code> 单句柄批量 O(1) 解密</td></tr>
+        <tr><td><code>CRYSHS02</code></td><td>热层 (<code>hot.cidx</code>)</td><td>分片元数据、文档偏移表、分片级 Bloom Filter 与 4 字节可原地修补的 <code>shard_id</code></td></tr>
+        <tr><td><code>CRYSPOST</code></td><td>温层 (<code>warm.cpost</code>)</td><td>按词项字典序落盘的倒排表，磁盘直接 <code>O(log V)</code> 二分查找，无需常驻内存</td></tr>
+        <tr><td><code>CRYSN0S3</code></td><td>冷层 (<code>cold_n0.crys</code>)</td><td>64 KiB 分组 LZ77 块压缩（<code>6.10×</code>），支持透明包一层 <code>SCRYP002</code> 密文外衣，单篇文档 <code>O(1)</code> 随机解压（<code>0.53 / 1.60 ms</code>）</td></tr>
+        <tr><td><code>GLOBAL_TERM_ROUTER.cidx</code></td><td>全局路由</td><td>64 桶固定头仅占 <strong>788 字节 RAM</strong>，磁盘二分跳过 98%+ 无关分片</td></tr>
+      </tbody>
+    </table>
+    <img class="chart-img" src="../assets/ram_scaling_curve.svg" alt="Memory Scaling Curve from 100K to 62.39M Documents">
+  </section>
+
+  <section>
+    <h2>2. 多机并行构建与老分片 0 字节触碰无损合并</h2>
+    <p>多台采集机或构建机可完全离线独立产出增量 LSM 分片包，拷回主库后由合并引擎执行三步原子操作：</p>
+    <ol>
+      <li>合并前逐片校验 <code>hot.cidx / warm.cpost / cold_n0.crys</code> 魔数与完整性，并通过 <code>MERGE_HISTORY.log</code> 批次 SHA-256 杜绝重复合入；</li>
+      <li><strong>主库既有老分片 0 字节修改</strong>：仅顺延分配全局 <code>shard_id</code> 并原地修补新分片 <code>hot.cidx</code> 偏移 <code>8..12</code> 的 4 字节编号，零重编冷层正文与温层倒排；</li>
+      <li>增量合并全局去重指纹 <code>DEDUP_INDEX.cidx</code>，流式重建 <code>GLOBAL_TERM_ROUTER.cidx</code>。</li>
+    </ol>
+    <img class="chart-img" src="../assets/storage_tier_breakdown.svg" alt="62.39M On-Disk Storage Breakdown and Capability Radar">
+  </section>
+
+  <section>
+    <h2>3. <code>BlockStorage</code> 文件系统抽象与 1 秒销毁</h2>
+    <p>全部容器 I/O 均抽象为 <code>crystal_vault::spi::BlockStorage</code>（含单句柄批量 <code>read_ranges</code>），开源默认走 <code>LocalFsStorage</code>，测试支持 <code>MemoryBlockStorage</code> 零落盘验证，企业级可无缝对接 S3 / OSS 分级缓存或 NVMe <code>io_uring</code>。</p>
+    <pre><code># 验证 SCRYP002 零明文、1-bit 篡改拦截与密码学销毁
+crystal vault add    --dir ./vaults --ns acme --cat "legal/nda" --title "NDA" --body "Confidential"
+crystal vault verify --dir ./vaults --ns acme
+crystal vault shred  --dir ./vaults --ns acme --yes</code></pre>
+    <p>
+      深入阅读：<a href="https://github.com/xinruixinxi/crystal-store/wiki/Vault-Crypto-Shred">安全与销毁实跑截图</a> ·
+      <a href="https://github.com/xinruixinxi/crystal-store/blob/main/SPEC.md">SPEC.md 完整二进制字节规范</a> ·
+      <a href="rabitq-diskann-colpali.html">下一篇：RaBitQ / DiskANN / ColPali 多模态 ANN →</a>
+    </p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">简体中文</a>
+      <a href="../en/">English</a>
+      <a href="https://github.com/xinruixinxi/crystal-store">GitHub</a>
+      <a href="https://pypi.org/project/crystal-store/">PyPI</a>
+      <a href="https://github.com/xinruixinxi/crystal-store/wiki">Wiki</a>
+      <a href="../llms.txt">llms.txt</a>
+    </div>
+    <div>Copyright © 2026 东营昕睿信息科技有限公司（Xinrui InfoTech Co., Ltd.） · MIT OR Apache-2.0</div>
+  </div>
+</footer>
+</body>
+</html>

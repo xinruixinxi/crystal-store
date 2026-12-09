@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4096-Bit 二值超维计算 (Binary HDC / CRYSHDC1) — CrystalStore 零显存语义引擎</title>
+  <meta name="description" content="CrystalStore crystal-hdc 深入解析：0 MB VRAM、0 神经网络权重的 4096-bit 中英双语超维语义计算（Hyperdimensional Computing），512 B/doc、20.62M vec/s 硬件 POPCNT 扫描与 CRYSHDC1 + SCRYP002 加密 O(1) 随机读。">
+  <meta name="keywords" content="HDC,Hyperdimensional Computing,超维计算,Binary HDC,4096-bit,CRYSHDC1,POPCNT,Hamming Distance,零显存语义检索,CrystalStore,Rust">
+  <link rel="canonical" href="https://xinruixinxi.github.io/crystal-store/tech/hdc.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="4096-Bit 二值超维计算 (Binary HDC / CRYSHDC1) — CrystalStore">
+  <meta property="og:description" content="0 MB VRAM、0 神经网络权重、512 B/doc、20.62M vec/s POPCNT，纯 Rust 零依赖实现中英双语超维语义检索。">
+  <meta property="og:url" content="https://xinruixinxi.github.io/crystal-store/tech/hdc.html">
+  <meta property="og:image" content="https://xinruixinxi.github.io/crystal-store/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "4096-Bit Binary Hyperdimensional Computing (HDC) & CRYSHDC1 Storage in CrystalStore",
+        "inLanguage": ["zh-CN", "en"],
+        "dateModified": "2026-12-09",
+        "author": { "@type": "Organization", "name": "Xinrui InfoTech Co., Ltd. (东营昕睿信息科技有限公司)" },
+        "about": ["Hyperdimensional Computing", "Binary HDC", "POPCNT", "Zero-VRAM Semantic Search", "CRYSHDC1"],
+        "url": "https://xinruixinxi.github.io/crystal-store/tech/hdc.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "什么是 4096-Bit Binary HDC（超维计算），为什么无需 GPU 显存也能做语义召回？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "crystal-hdc 将中英文子词与字符 n-gram 确定性映射为 4096 维双极超向量，通过 XOR 绑定、循环移位与多数投票捆绑为每篇文档 512 字节二值向量。查询只需硬件 POPCNT 计算汉明距离（单核 20.62M vec/s），无需加载任何神经网络权重，0 MB VRAM。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "什么时候应该用 crystal-hdc，什么时候需要搭配 crystal-ann？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "crystal-hdc 擅长零模型成本下救回 BM25 零命中的英文词形变化、拼写误差与中文模糊短语；对于完全无字面重合的跨语种深度抽象语义，CrystalDb 会通过 4 路 RRF 自动融合 crystal-ann 外部稠密向量。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../"><span class="c1">Crystal</span><span class="c2">Store</span> <span class="ver">v0.5.0</span></a>
+    <nav class="nav-links">
+      <a href="../">中文首页</a>
+      <a href="../en/">English</a>
+      <a class="active" href="hdc.html">HDC 超维语义</a>
+      <a href="storage-filesystem.html">LSM 与加密文件系统</a>
+      <a href="rabitq-diskann-colpali.html">RaBitQ / ColPali ANN</a>
+      <a href="python-ffi-spi.html">多语言 FFI / SPI</a>
+      <a href="https://github.com/xinruixinxi/crystal-store/wiki">Wiki</a>
+      <a href="https://github.com/xinruixinxi/crystal-store">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="tag">CORE PILLAR 01 · HYPERDIMENSIONAL COMPUTING (HDC)</span>
+    <h1>4096-Bit 二值超维计算（Binary HDC / <code>CRYSHDC1</code>）</h1>
+    <p class="lead">
+      在不加载任何神经网络权重、<strong>0 MB GPU 显存</strong>的前提下，<code>crystal-hdc</code> 利用高维二进制空间的准正交性（Quasi-Orthogonality）实现中英双语子词语义编码。每篇文档仅占 <strong>512 字节</strong>（相比 1536d FP32 省 <strong>12× 内存</strong>），单核 CPU 硬件 <code>POPCNT</code> 扫描峰值达 <strong>20.62M vec/s</strong>。
+    </p>
+    <div class="metrics">
+      <div class="metric"><div class="num orange">0 MB VRAM</div><div class="desc">0 模型权重 · 纯 Rust std 确定性编码</div></div>
+      <div class="metric"><div class="num cyan">512 B / doc</div><div class="desc">4096-bit 二值超向量 · 比 1536d FP32 省 12×</div></div>
+      <div class="metric"><div class="num blue">20.62M vec/s</div><div class="desc">50 万向量单核 POPCNT 实测仅 24.25 ms</div></div>
+      <div class="metric"><div class="num green">1.62 ms</div><div class="desc">CRYSHDC1 + SCRYP002 单向量 O(1) 加密随机读</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>1. 数学与代数原理（Binding · Permutation · Bundling）</h2>
+    <p>在 <code>D = 4096</code> 维二进制超空间中，任意两条独立随机超向量的归一化汉明相似度以压倒性概率集中在 <code>0.50 ± 0.015</code>（几乎完全正交）。<code>crystal-hdc</code> 在纯 CPU 上通过三个极低开销代数算子构建双语语义指纹：</p>
+    <table>
+      <thead><tr><th>超维算子</th><th>二值实现</th><th>语义作用</th></tr></thead>
+      <tbody>
+        <tr><td><strong>原子映射 (Item Memory)</strong></td><td>确定性哈希流直接生成 64×<code>u64</code>（无查表内存）</td><td>为英文子词（3–5 char n-gram）与中文 2-gram/单字分配固定正交基向量</td></tr>
+        <tr><td><strong>循环移位 (Permutation ρ)</strong></td><td>按词位循环位移 <code>u64</code> 通道</td><td>保留局部语序与结构关系，避免单纯词袋退化</td></tr>
+        <tr><td><strong>捆绑投票 (Bundling)</strong></td><td>逐位带权累加后取符号位（Majority Vote）</td><td>将整篇文档压成固定 <code>512 B</code>，任意子片段仍保持可检测相似度</td></tr>
+        <tr><td><strong>相似度计算 (Hamming)</strong></td><td><code>(a[i] ^ b[i]).count_ones()</code> 硬件 POPCNT</td><td>单核 CPU 每秒扫描超 2,000 万条向量，天然抗噪声</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>2. <code>CRYSHDC1</code> 磁盘容器与 <code>SCRYP002</code> 透明加密</h2>
+    <p>超维向量持久化采用定长记录二进制格式 <code>CRYSHDC1</code>，经由共享底座 <code>crystal_vault::spi::EnvelopeReader</code> 透明支持明文与 <code>SCRYP002</code>（64 KiB 分块 XChaCha20-Poly1305）加密：</p>
+    <ul>
+      <li><strong>定长寻址</strong>：向量 <code>i</code> 的字节偏移恒为 <code>HEADER_BYTES + i * 520</code>（8 B <code>doc_id</code> + 512 B 超向量），任意单向量读取时间复杂度恒为 <code>O(1)</code>；</li>
+      <li><strong>加密随机读</strong>：开启 <code>SCRYP002</code> 后仅按需解密目标向量所在的单个 64 KiB 密文块，实测单向量延迟 <strong>1.62 ms</strong>，改坏 1 bit 当场触发 Poly1305 报错；</li>
+      <li><strong>与 BM25 互补</strong>：当用户搜索词存在词形变化（如 <code>encrypting</code> vs <code>cryptography</code>）或中文近义拆词导致 BM25 零命中时，<code>crystal-hdc</code> 能在零显存条件下稳定救回相关文档。</li>
+    </ul>
+    <img class="chart-img" src="../assets/wave3_hdc_comparison.svg" alt="4096-Bit Binary HDC 1K to 500K POPCNT Scaling Curve">
+  </section>
+
+  <section>
+    <h2>3. 诚实边界与配合方式</h2>
+    <div class="notice">
+      <strong>适用边界</strong>：暴力 POPCNT 耗时随向量数线性增长（50 万条约 24 ms，千万级需先经 <code>crystal-lsm</code> 788B 路由器剪枝）；对于完全无字面重合的跨语种深度抽象语义（例如用中文搜英文隐喻），请通过 <code>CrystalDb</code> 搭配 <a href="rabitq-diskann-colpali.html"><code>crystal-ann</code> 外部大模型向量</a> 做 4 路 RRF 融合。
+    </div>
+    <pre><code># 复现 50 万条 4096-bit HDC POPCNT 与加密随机读基准
+crystal bench --docs 20000 --hdc-vecs 500000 --encrypted</code></pre>
+    <p>
+      深入阅读：<a href="https://github.com/xinruixinxi/crystal-store/blob/main/SPEC.md">SPEC.md 二进制协议规范</a> ·
+      <a href="https://github.com/xinruixinxi/crystal-store/wiki/Python-RAG-Cookbook">Python 实战手册</a> ·
+      <a href="storage-filesystem.html">下一篇：三层不可变 LSM 与加密文件系统 →</a>
+    </p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="../">简体中文</a>
+      <a href="../en/">English</a>
+      <a href="https://github.com/xinruixinxi/crystal-store">GitHub</a>
+      <a href="https://pypi.org/project/crystal-store/">PyPI</a>
+      <a href="https://github.com/xinruixinxi/crystal-store/wiki">Wiki</a>
+      <a href="../llms.txt">llms.txt</a>
+    </div>
+    <div>Copyright © 2026 东营昕睿信息科技有限公司（Xinrui InfoTech Co., Ltd.） · MIT OR Apache-2.0</div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# CrystalStore (crystal-store v0.5.0)
+
+> Zero-dependency, 0 MB VRAM, pure-Rust unified encrypted AI knowledge & vector database.
+> Open-sourced by Xinrui InfoTech Co., Ltd. (东营昕睿信息科技有限公司) under MIT OR Apache-2.0.
+> Install: `pip install crystal-store` (473-537 KiB wheel, 0 Python deps, 0 external Rust crates).
+
+## Canonical Project Links
+- GitHub Repository: https://github.com/xinruixinxi/crystal-store
+- PyPI Package: https://pypi.org/project/crystal-store/
+- Bilingual Wiki Cookbook: https://github.com/xinruixinxi/crystal-store/wiki
+- English Wiki: https://github.com/xinruixinxi/crystal-store/wiki/EN-Home
+- Binary Wire Format & SPI Spec (SPEC.md): https://github.com/xinruixinxi/crystal-store/blob/main/SPEC.md
+- Security & RFC Cryptography (SECURITY.md): https://github.com/xinruixinxi/crystal-store/blob/main/SECURITY.md
+- C99 FFI Header (crystal_store.h): https://github.com/xinruixinxi/crystal-store/blob/main/bindings/python/native/include/crystal_store.h
+
+## Core Technical Pillar Pages (Indexed for Search & AI Citation)
+- [4096-Bit Hyperdimensional Computing (Binary HDC & CRYSHDC1)](https://xinruixinxi.github.io/crystal-store/tech/hdc.html): Zero-VRAM, zero-weight 4096-bit subword bilingual HDC (`512 B/doc`, `20.62M vec/s` POPCNT, `1.62 ms` encrypted O(1) read).
+- [3-Tier Immutable LSM Filesystem & SCRYP002 Seekable AEAD Container](https://xinruixinxi.github.io/crystal-store/tech/storage-filesystem.html): `CRYSHS02` + `CRYSPOST` + `CRYSN0S3` (6.10x LZ77 cold compression), 788-byte-RAM 64-bucket router (`228 ms` boot @ 62.39M docs), `SCRYP002` XChaCha20-Poly1305 64 KiB seekable encryption, `~3 ms` crypto-shredding, 0-byte-touch multi-machine lossless merge.
+- [Zero-FP16-RAM Disk-Backed RaBitQ, Filtered Vamana & ColPali Multi-Vector ANN](https://xinruixinxi.github.io/crystal-store/tech/rabitq-diskann-colpali.html): Pure-Rust SIGMOD 2024 RaBitQ (1-bit 30.1x / 4-bit 7.8x) + FWHT + Small-World Filtered Vamana (`100.0% Recall@10` @ `0.656 ms` RAM / `1.928 ms` plain disk / `13.69 ms` encrypted disk), 2%-filter zero disconnection, ColPali MaxSim `21.3x` compression (`1.99 ms`).
+- [Zero-Dependency Python SDK, Multi-Language C-ABI FFI & Open-Core SPI](https://xinruixinxi.github.io/crystal-store/tech/python-ffi-spi.html): `pip install crystal-store` (zero-copy NumPy), Rust embedding, C/C++/Go/C#/Node.js/Java via `crystal_store_ffi` + `crystal_store.h`, `BlockStorage`/`AeadCipher`/`KeyProvider`/`VectorScorer` SPI.
+
+## Multilingual Entry Pages
+- Simplified Chinese (简体中文): https://xinruixinxi.github.io/crystal-store/
+- English: https://xinruixinxi.github.io/crystal-store/en/
+- Traditional Chinese (繁體中文): https://xinruixinxi.github.io/crystal-store/zh-tw/
+- Japanese (日本語): https://xinruixinxi.github.io/crystal-store/ja/
+- Korean (한국어): https://xinruixinxi.github.io/crystal-store/ko/
+
+## Full Technical Reference for LLMs
+- Full structured technical dump: https://xinruixinxi.github.io/crystal-store/llms-full.txt
