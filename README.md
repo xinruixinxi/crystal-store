@@ -25,6 +25,7 @@
   <a href="#坦诚的整体与分模块优劣势">🔍 优劣势边界</a> •
   <a href="#分层架构与开源企业级-spi">🧱 架构与 SPI</a> •
   <a href="#打赏赞助与技术合作">❤️ 赞助与合作</a> •
+  <a href="https://github.com/xinruixinxi/crystal-store/wiki">📚 实战 Wiki</a> •
   <a href="docs/QUICKSTART.md">📘 实战手册</a> •
   <a href="docs/COMPARISON.md">📊 深度评测</a> •
   <a href="SPEC.md">📐 二进制规范</a>

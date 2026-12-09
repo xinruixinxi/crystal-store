@@ -25,6 +25,7 @@
   <a href="#honest-pros--cons">🔍 Pros &amp; Cons</a> •
   <a href="#layered-architecture--open-core-spi">🧱 Architecture &amp; SPI</a> •
   <a href="#sponsor--contact">❤️ Sponsor &amp; Contact</a> •
+  <a href="https://github.com/xinruixinxi/crystal-store/wiki/EN-Home">📚 Wiki</a> •
   <a href="docs/COMPARISON.en.md">📊 Full Benchmarks</a> •
   <a href="SPEC.md">📐 Binary Spec</a> •
   <a href="SECURITY.md">🔐 Security</a>
